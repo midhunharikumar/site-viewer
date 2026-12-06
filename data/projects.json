@@ -579,13 +579,13 @@
   {
    "builder": "Sattva",
    "name": "Sattva Bliss",
-   "loc": "Budigere Cross",
-   "lat": 13.047,
-   "lng": 77.753,
+   "loc": "Nimbekaipura Rd, Budigere Cross",
+   "lat": 13.04,
+   "lng": 77.72,
    "type": "Apartments",
-   "status": "Upcoming",
+   "status": "Under construction",
    "price": "from ₹39.58L",
-   "note": "Compact affordable East BLR.",
+   "note": "Sattva Bliss (Budigere Cross/Nimbekaipura Rd area); 3.33ac, ~338 units in 6 towers, 2 & 3 BHK; under construction with possession target Aug 2027.",
    "color": "#3b82f6"
   },
   {
@@ -3599,6 +3599,150 @@
    "price": "–",
    "note": "JDA announced 27 Oct 2026; ~₹1,250Cr GDV premium residential; launch planned within 9 months. Distinct from Mahindra's earlier Sadahalli/Doddajala parcels.",
    "color": "#fb923c"
+  },
+  {
+   "builder": "Puravankara",
+   "name": "Purva Horizon",
+   "loc": "Kalyan Nagar / Hennur Main Rd",
+   "lat": 13.035,
+   "lng": 77.638,
+   "type": "Apartments (3 & 4 BHK, 192 units, 1 tower G+24)",
+   "status": "Launched",
+   "price": "from ₹2.8Cr",
+   "note": "Launched 5 Dec 2026 near Hennur/Kalyan Nagar (<5km to Manyata Tech Park); K-RERA PRM/KA/RERA/1251/309/PR/251126/009131 (25 Nov 2026); 3 ac, ~0.44 msf saleable, ~82% open space; GDV ~₹650Cr; completion Sep 2031.",
+   "color": "#ec4899"
+  },
+  {
+   "builder": "Sobha",
+   "name": "Sobha Hennur Main Road Township (50ac)",
+   "loc": "Hennur Main Rd, North Bengaluru",
+   "lat": 13.07,
+   "lng": 77.65,
+   "type": "Apartments (50ac township; 1/2/3/4 BHK + Luxe Suite; 12 towers, 24 wings, 3B+G+42)",
+   "status": "Pre-launch",
+   "price": "2BHK from ₹1.35Cr; 3BHK from ₹1.95Cr; 4BHK/Luxe from ₹2.75Cr",
+   "note": "50-acre Sobha township on Hennur Main Rd; EOI opened Nov 2026, formal launch targeted Dec 2026; completion target Nov 2031. Distinct from Sobha HRC Pristine (Jakkur).",
+   "color": "#8b5cf6"
+  },
+  {
+   "builder": "Brigade",
+   "name": "Brigade Azalea at Meadows",
+   "loc": "Brigade Meadows, Kanakapura Rd",
+   "lat": 12.84,
+   "lng": 77.53,
+   "type": "Apartments (senior-friendly 1 & 2 BHK, ~40 units)",
+   "status": "Launched",
+   "price": "from ~₹1.25Cr",
+   "note": "Senior-living component within Brigade Meadows township on Kanakapura Rd; K-RERA PRM/KA/RERA/1251/310/PR/180826/008875 (Aug 2026).",
+   "color": "#f59e0b"
+  },
+  {
+   "builder": "Brigade",
+   "name": "Brigade Kanakapura Rd (codename)",
+   "loc": "Kanakapura Rd (2ac parcel, separate from Brigade Meadows)",
+   "lat": 12.85,
+   "lng": 77.55,
+   "type": "Apartments (premium 3 & 4 BHK high-rise, 2ac)",
+   "status": "Pre-launch",
+   "price": "from ~₹3.09Cr",
+   "note": "2-acre outright land purchase on Kanakapura Rd; GDV ~₹400Cr; EOI open, K-RERA registration awaited (land acquisition disclosed Nov–Dec 2026).",
+   "color": "#f59e0b"
+  },
+  {
+   "builder": "Assetz",
+   "name": "Assetz Muse & Maison",
+   "loc": "Gattahalli, off Hosa Rd / Electronic City belt",
+   "lat": 12.86,
+   "lng": 77.67,
+   "type": "Apartments (luxury 2 & 3 BHK)",
+   "status": "Launched",
+   "price": "from ~₹2.11Cr",
+   "note": "K-RERA PRM/KA/RERA/1251/310/PR/040526/008618; possession March 2030. Distinct from Assetz Melodies of Life also on Hosa Rd.",
+   "color": "#a855f7"
+  },
+  {
+   "builder": "SNN",
+   "name": "SNN Raj Bay Vista",
+   "loc": "Kodichikkanahalli Main Rd, Bilekahalli (BTM micro-market)",
+   "lat": 12.9,
+   "lng": 77.6,
+   "type": "Apartments (2/3/4/5 BHK, 234 units, 3 towers, ~4.5ac)",
+   "status": "Launched",
+   "price": "–",
+   "note": "Lake-facing premium/luxury launch; unit sizes 1,235–4,719 sqft. Distinct from SNN Raj Vivienté and SNN Duomont already in DB.",
+   "color": "#b45309"
+  },
+  {
+   "builder": "Brigade",
+   "name": "Brigade Avalon",
+   "loc": "Whitefield (4.35ac)",
+   "lat": 12.97,
+   "lng": 77.75,
+   "type": "Apartments (3 & 4 BHK, 206 units)",
+   "status": "Under construction",
+   "price": "–",
+   "note": "K-RERA approved Jul 2025, now under construction; possession Mar 2030. Listed on Brigade's 2026 new-launch showcase.",
+   "color": "#f59e0b"
+  },
+  {
+   "builder": "Brigade",
+   "name": "Brigade Cherry Blossom Plots",
+   "loc": "Khajihosahalli, near Malur (east edge)",
+   "lat": 12.99,
+   "lng": 77.94,
+   "type": "Plots (21ac, 330 plots of 1,200 & 1,500 sqft)",
+   "status": "Launched",
+   "price": "–",
+   "note": "Plotted development near Malur, East Bengaluru fringe; ~₹225Cr GDV; possession 2028+.",
+   "color": "#f59e0b"
+  },
+  {
+   "builder": "Puravankara",
+   "name": "Purva Codename East-End",
+   "loc": "Sompura Gate, Sarjapur Rd",
+   "lat": 12.87,
+   "lng": 77.79,
+   "type": "Apartments (2/3 BHK, ~150–250 units, 6ac)",
+   "status": "Pre-launch",
+   "price": "indicative ₹1.10Cr–₹1.95Cr",
+   "note": "6-ac pre-launch at Sompura Gate on Sarjapur Rd; unit sizes 1,150–1,550 sqft; K-RERA pending; possession est 2028–29.",
+   "color": "#ec4899"
+  },
+  {
+   "builder": "Puravankara",
+   "name": "Purva Codename AI",
+   "loc": "Yemalur / Bellandur off ORR",
+   "lat": 12.93,
+   "lng": 77.68,
+   "type": "Apartments (2/3 BHK + Jodi; 200+ units; 3 towers B+G+12; 3.9ac)",
+   "status": "Pre-launch",
+   "price": "from ₹1.92Cr",
+   "note": "3.9-ac parcel near ORR/Sarjapur Rd junction; pre-launch marketing active; K-RERA to be verified; possession Dec 2028+.",
+   "color": "#ec4899"
+  },
+  {
+   "builder": "Sattva",
+   "name": "Sattva Aangane",
+   "loc": "Bandapura, Old Madras Rd (Budigere Cross belt)",
+   "lat": 13.04,
+   "lng": 77.72,
+   "type": "Apartments (3 & 4 BHK, 10.37ac, ~625–997 units)",
+   "status": "Launched",
+   "price": "₹2.80Cr–₹4.75Cr",
+   "note": "Launched Sep 2026; K-RERA PRM/KA/RERA/1251/446/PR/180926/008944 (18 Sep 2026); possession Oct 2032. 10.37-ac parcel at Bandapura Hobli, off OMR near Budigere Cross.",
+   "color": "#3b82f6"
+  },
+  {
+   "builder": "Prestige",
+   "name": "Prestige Whitefield (21ac Township)",
+   "loc": "Whitefield (21-ac land parcel)",
+   "lat": 12.97,
+   "lng": 77.75,
+   "type": "Apartments (township, ~1,800 units, ~4 msf saleable)",
+   "status": "Announced",
+   "price": "–",
+   "note": "21-ac Whitefield land acquired Apr 2026 for ~₹450Cr; ~₹4,500Cr GDV; ~1,800 units planned (luxury township); K-RERA filing pending; distinct from Prestige Grove Hills/Pine Forest in the Varthur/Whitefield cluster.",
+   "color": "#e11d48"
   }
  ],
  "builders": {
@@ -3639,7 +3783,7 @@
   "Radiance": "#ea580c"
  },
  "meta": {
-  "count": 300,
-  "note": "A-tier builder projects launched ~2024–2026 or announced/upcoming. Coordinates approximate (locality/landmark). Updated 22 November 2026 (evening run; +3 new tier-1 projects — Prestige Avon (Bellahalli, North), Embassy ONE Residences (Mekhri Circle, Central), Mahindra Lifespaces North Bengaluru 10.05ac JDA (North); count 297→300)."
+  "count": 312,
+  "note": "A-tier builder projects launched ~2024–2026 or announced/upcoming. Coordinates approximate (locality/landmark). Updated 6 December 2026 (+12 new tier-1 tracked projects; 1 status update — Sattva Bliss: Upcoming→Under construction; count 300→312)."
  }
 }
