@@ -183,7 +183,7 @@ function searchAll(q){
   if(!q)return null;
   const toks=q.split(/\s+/).filter(t=>t.length>=2);
   const ok=hay=>toks.every(t=>hay.includes(t));
-  const out={localities:[],projects:[],schools:[],stations:[]};
+  const out={localities:[],projects:[],schools:[],stations:[],auctions:[]};
   // localities: keep zoneFilter respected
   DATA.localities.forEach(l=>{
     if(zoneFilter!=='All'&&l.zone!==zoneFilter)return;
@@ -216,6 +216,11 @@ function searchAll(q){
       if(ok(hay))out.stations.push({...st,line:line.name,lineShort:line.short,color:line.color});
     });
   });
+  // BDA auction sites: match on site number, layout, village, raw dims/area text
+  (typeof AUCTIONS!=='undefined'&&AUCTIONS.sites?AUCTIONS.sites:[]).forEach(a=>{
+    const hay=((a.site_no||'')+' '+(a.layout||'')+' '+(a.village||'')+' bda auction site '+(a.area_sqm||'')+' sqm').toLowerCase();
+    if(ok(hay))out.auctions.push(a);
+  });
   return out;
 }
 // pan to a point — used by school/metro/project result clicks
@@ -235,6 +240,14 @@ function openProjectByName(name){
 function openSchoolByCoord(lat,lng,name){panToPoint(lat,lng,15);L.popup({className:'pin'}).setLatLng([lat,lng]).setContent('<b>🏫 '+name+'</b>').openOn(map);}
 // open a metro station result
 function openStationByCoord(lat,lng,name,line){panToPoint(lat,lng,15);L.popup({className:'pin'}).setLatLng([lat,lng]).setContent('<b>🚇 '+name+'</b><br>'+line).openOn(map);}
+// open a BDA auction result — ensure the layer is on, then pan and open the popup
+function openAuctionBySiteNo(siteNo){
+  const a=(typeof AUCTIONS!=='undefined'&&AUCTIONS.sites)?AUCTIONS.sites.find(x=>x.site_no===siteNo):null;
+  if(!a)return;
+  if(!auctionsOn)document.getElementById('auctionsToggle').click();
+  panToPoint(a.lat,a.lng,17);  // zoom in enough for the plot polygon to show
+  L.popup({className:'pin',maxWidth:260}).setLatLng([a.lat,a.lng]).setContent(auctionPopupHtml(a)).openOn(map);
+}
 
 // Placeholder rows shaped like real results, shown while the AI search runs.
 // A natural-language query ("villas 25 min from the airport") matches nothing
@@ -255,10 +268,10 @@ function refreshList(){
   // unified search mode: show grouped results
   if(searchTxt){
     const res=searchAll(searchTxt);
-    const tot=res.localities.length+res.projects.length+res.schools.length+res.stations.length;
+    const tot=res.localities.length+res.projects.length+res.schools.length+res.stations.length+res.auctions.length;
     const busy=!!aiAbort;   // an AI run is in flight
     document.getElementById('listCount').textContent=busy?'searching…':tot+' results';
-    document.getElementById('sortBar').innerHTML='<span class="lbl" style="opacity:.7">localities · projects · schools · metro</span>';
+    document.getElementById('sortBar').innerHTML='<span class="lbl" style="opacity:.7">localities · projects · schools · metro · BDA auctions</span>';
     if(tot===0){list.innerHTML=busy?aiSkeletonHtml(6):emptyStateHtml(searchTxt);return;}
     const sec=(title,n,html)=>n?'<div class="srgroup"><div class="srhd">'+title+' <span class="srct">'+n+'</span></div>'+html+'</div>':'';
     const locsHtml=res.localities.slice(0,30).map(loc=>{
@@ -293,11 +306,22 @@ function refreshList(){
         <div class="pr"><div class="p" style="font-size:10.5px">metro</div></div>
       </div>`;
     }).join('');
+    const AUCTION_DOT='#f97316';
+    const auHtml=res.auctions.slice(0,20).map(a=>{
+      const sqft=a.area_sqm?Math.round(a.area_sqm*10.7639):null;
+      const sno=String(a.site_no||'').replace(/'/g,"\\'");
+      return `<div class="item" onclick="openAuctionBySiteNo('${sno}')">
+        <div class="dot" style="background:${AUCTION_DOT};border-radius:2px"></div>
+        <div style="min-width:0"><div class="nm">Site ${a.site_no}</div><div class="zn">${a.layout||''}${a.village?' · '+a.village:''}</div></div>
+        <div class="pr"><div class="p" style="font-size:10.5px">${sqft?sqft+' sqft':(a.area_sqm?a.area_sqm+' sqm':'BDA')}</div></div>
+      </div>`;
+    }).join('');
     list.innerHTML =
       sec('🏘️ Localities',res.localities.length,locsHtml)+
       sec('🏗️ Projects',res.projects.length,projHtml)+
       sec('🏫 Schools',res.schools.length,schHtml)+
       sec('🚇 Metro stations',res.stations.length,stHtml)+
+      sec('🔨 BDA auction sites',res.auctions.length,auHtml)+
       (busy?aiSkeletonHtml(3):'');
     return;
   }
