@@ -3232,6 +3232,25 @@
                                         /></svg
                                     >Schools
                                 </div>
+                                <div class="chip" id="auctionsToggle" title="Current BDA e-auction sites">
+                                    <svg
+                                        class="ic"
+                                        width="13"
+                                        height="13"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <path d="M14 11 5.5 19.5a2.12 2.12 0 0 1-3-3L11 8" />
+                                        <path d="m16 16 6-6" />
+                                        <path d="m8 8 6-6" />
+                                        <path d="m9 7 8 8" />
+                                        <path d="m21 11-8-8" /></svg
+                                    >BDA auctions
+                                </div>
                                 <div class="chip" id="conceptToggle">
                                     <svg
                                         class="ic"
@@ -3346,6 +3365,11 @@
                             class="legend"
                             id="schoolLegend"
                             style="max-width: 170px; display: block"
+                        ></div>
+                        <div
+                            class="legend"
+                            id="auctionLegend"
+                            style="max-width: 190px; display: none"
                         ></div>
                     </div>
                     <div id="searchDock" class="collapsed">
@@ -3511,6 +3535,7 @@
                     CAUVERY: "data/cauvery.json",
                     SCHOOLS: "data/schools.json",
                     OVERHEAT: "data/overheat.json",
+                    AUCTIONS: "data/auctions.json",
                 };
                 var keys = Object.keys(files);
                 Promise.all(

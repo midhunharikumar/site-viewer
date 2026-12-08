@@ -10,6 +10,7 @@ The following data files contain critical information that needs constant updati
 `overheat.json` : Market overheating indicators (inventory overhang, affordability, NPAs, asking-vs-registry gap) shown in the Heat index panel.
 `projects.json`: Apartment development projects in various stages.
 `schools.json` : School locations within the city.
+`auctions.json` : Current BDA (Bangalore Development Authority) e-auction sites, refreshed from https://eauctions.bdakarnataka.in/map by `npm run auctions`. Replaced wholesale each BDA cycle; prior cycles snapshot to `data/auctions/history/<batch_id>.json`.
 
 ## What you can do :
 ### Update mode
