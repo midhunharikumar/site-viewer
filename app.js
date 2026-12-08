@@ -1027,6 +1027,73 @@ function buildSchoolsLegend(){
 document.getElementById('schoolsToggle').onclick=function(){schoolsOn=!schoolsOn;this.classList.toggle('active',schoolsOn);document.getElementById('schoolLegend').style.display=schoolsOn?'block':'none';refreshSchools();};
 buildSchoolsLegend();refreshSchools();
 
+// ---------- BDA e-auction sites ----------
+// Data source: scripts/fetch-bda-auctions.mjs (see data/auctions.json meta).
+// Each record is one plot BDA is auctioning right now. Points render at all
+// zooms; the plot-boundary polygon only when the user is zoomed in enough for
+// it to be legible (otherwise it collapses into a smear).
+map.createPane('auctionPane');map.getPane('auctionPane').style.zIndex=513;       // just under schoolPane (515)
+map.createPane('auctionPolyPane');map.getPane('auctionPolyPane').style.zIndex=408; // under concept lines (410)
+let auctionsOn=false;
+const auctionMarkers=[];
+const auctionPolys=[];
+const AUCTION_COLOR='#f97316';  // orange - distinct from builder diamonds and school dots
+function auctionPopupHtml(a){
+  const dims=(a.dims_ew&&a.dims_ns)?a.dims_ew+' x '+a.dims_ns+' m':'';
+  const sqft=a.area_sqm?Math.round(a.area_sqm*10.7639):null;
+  const AUCTIONS_URL=(typeof AUCTIONS!=='undefined'&&AUCTIONS.meta&&AUCTIONS.meta.source_portal)||'https://eauctions.bdakarnataka.in/map';
+  return '<div style="min-width:180px;font-size:12px;line-height:1.45">'+
+    '<div style="font-weight:700;margin-bottom:2px">\u{1F528} Site '+a.site_no+'</div>'+
+    '<div class="muted" style="font-size:11px;margin-bottom:5px">'+a.layout+(a.village?' · '+a.village:'')+'</div>'+
+    (a.area_sqm?'<div><b>'+a.area_sqm+' sqm</b>'+(sqft?' <span class="muted">(≈'+sqft+' sqft)</span>':'')+'</div>':'')+
+    (dims?'<div class="muted">'+dims+'</div>':'')+
+    '<div style="margin-top:6px;font-size:11px"><a href="'+AUCTIONS_URL+'" target="_blank" rel="noopener" style="color:'+AUCTION_COLOR+'">View on BDA portal →</a></div>'+
+    '</div>';
+}
+if(typeof AUCTIONS!=='undefined'&&AUCTIONS.sites){
+  AUCTIONS.sites.forEach(a=>{
+    if(!Number.isFinite(a.lat)||!Number.isFinite(a.lng))return;
+    const icon=L.divIcon({className:'auctpin',iconSize:[10,10],html:'<div style="width:9px;height:9px;background:'+AUCTION_COLOR+';border:1.5px solid #fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.55)"></div>'});
+    const mk=L.marker([a.lat,a.lng],{pane:'auctionPane',icon});
+    mk.bindTooltip('<b>Site '+a.site_no+'</b><br>'+a.layout+(a.area_sqm?' · '+a.area_sqm+' sqm':''),{className:'pin',direction:'top',offset:[0,-5]});
+    mk.bindPopup(auctionPopupHtml(a),{className:'pin',maxWidth:260});
+    auctionMarkers.push(mk);
+    if(a.polygon&&a.polygon.length>=3){
+      const poly=L.polygon(a.polygon,{pane:'auctionPolyPane',color:AUCTION_COLOR,weight:1.2,opacity:.85,fillColor:AUCTION_COLOR,fillOpacity:.18,interactive:false});
+      auctionPolys.push(poly);
+    }
+  });
+}
+function refreshAuctions(){
+  auctionMarkers.forEach(mk=>{if(auctionsOn){if(!map.hasLayer(mk))mk.addTo(map);}else if(map.hasLayer(mk))mk.remove();});
+  const showPoly=auctionsOn&&map.getZoom()>=16;
+  auctionPolys.forEach(p=>{if(showPoly){if(!map.hasLayer(p))p.addTo(map);}else if(map.hasLayer(p))p.remove();});
+}
+map.on('zoomend',()=>{if(auctionsOn)refreshAuctions();});
+function buildAuctionLegend(){
+  const el=document.getElementById('auctionLegend');if(!el)return;
+  const total=(typeof AUCTIONS!=='undefined'&&AUCTIONS.sites)?AUCTIONS.sites.length:0;
+  const fetched=(typeof AUCTIONS!=='undefined'&&AUCTIONS.meta&&AUCTIONS.meta.fetched_at)?new Date(AUCTIONS.meta.fetched_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
+  const byLayout=(typeof AUCTIONS!=='undefined'&&AUCTIONS.meta&&AUCTIONS.meta.by_layout)||{};
+  const top=Object.entries(byLayout).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const sampler=top.map(([k,n])=>'<div style="display:flex;justify-content:space-between;gap:8px;font-size:10px"><span style="opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:130px" title="'+k+'">'+k+'</span><span style="font-weight:700">'+n+'</span></div>').join('');
+  el.innerHTML='<div class="lt">\u{1F528} BDA auctions — '+total+' sites</div>'+
+    '<div style="display:flex;align-items:center;gap:6px;font-size:10px;margin:2px 0 4px"><span style="width:9px;height:9px;background:'+AUCTION_COLOR+';border:1.5px solid #fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.55);display:inline-block;flex:none"></span> current auction cycle</div>'+
+    sampler+
+    '<div class="muted" style="font-size:9px;margin-top:4px">zoom to 16+ for plot outlines'+(fetched?' · updated '+fetched:'')+'</div>';
+}
+const _auctionsBtn=document.getElementById('auctionsToggle');
+if(_auctionsBtn){
+  _auctionsBtn.onclick=function(){
+    auctionsOn=!auctionsOn;
+    this.classList.toggle('active',auctionsOn);
+    document.getElementById('auctionLegend').style.display=auctionsOn?'block':'none';
+    refreshAuctions();
+    if(typeof track==='function')track('overlay_toggled',{layer:'bda_auctions',on:auctionsOn});
+  };
+}
+buildAuctionLegend();refreshAuctions();
+
 // ---------- planner concept lines ----------
 map.createPane('conceptPane');map.getPane('conceptPane').style.zIndex=405;
 let conceptOn=false;

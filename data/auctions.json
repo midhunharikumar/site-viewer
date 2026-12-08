@@ -1,0 +1,3320 @@
+{
+ "meta": {
+  "source_portal": "https://eauctions.bdakarnataka.in/map",
+  "source_feed": "https://eauctions.bdakarnataka.in/kml.kmz",
+  "kml_schema": "bda_site_auction_details_1762026",
+  "batch_id": "1762026",
+  "count": 96,
+  "fetched_at": "2026-12-08T10:42:20.082Z",
+  "by_layout": {
+   "Arkavathy 7th Block": 9,
+   "Anjanapura Township 1st Block": 2,
+   "Anjanapura Township 6th Block": 9,
+   "Anjanapura Township 8th Block": 1,
+   "Arkavathy 18th Block": 5,
+   "Arkavathy 20th Block": 2,
+   "Arkavathy 19th Block": 9,
+   "Arkavathy Layout 2nd Block": 1,
+   "Arkavathy Layout 7th Block": 1,
+   "Arkavathy 15th Block": 1,
+   "Arkavathy 16th Block": 2,
+   "Arkavathy 17th Block": 4,
+   "Arkavathy 3rd Block": 2,
+   "Arkavathy 5th Block": 1,
+   "Banashankari 6th Stage 5th Block": 9,
+   "BTM 4th Phase 2nd Block": 3,
+   "BTM 6th Stage 1st Phase": 3,
+   "Anjanapura Layout Further Extension 10th Block": 2,
+   "Banashankari 6th Stage Further Extension": 1,
+   "Sir M. Visvesvaraya Layout Further Extension": 1,
+   "JP Nagar 9th Phase": 5,
+   "Kumaraswamy Layout 2nd Stage": 5,
+   "Sir M. Visvesvaraya Layout 1st Block": 1,
+   "Sir M. Visvesvaraya Layout 4th Block": 6,
+   "Sir M. Visvesvaraya Layout 6th Block": 6,
+   "Jnanabharathi Layout 4th Block": 1,
+   "Banashankari 6th Stage 9th Block": 2,
+   "Jnanabharathi Layout 2nd Block": 1,
+   "Arkavathi Layout 1st Block": 1
+  },
+  "note": "BDA residential sites up for e-auction. Each record represents one plot; polygon is the site boundary and lat/lng is the computed centroid. Replaced wholesale when BDA closes one auction and opens the next."
+ },
+ "sites": [
+  {
+   "sl_no": 1,
+   "site_no": "2342",
+   "layout": "Arkavathy 7th Block",
+   "village": "Jakkur",
+   "area_sqm": 45.23,
+   "dims_ew": 9,
+   "dims_ns": 5.03,
+   "lat": 13.074634,
+   "lng": 77.610145,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.074608,
+     77.610181
+    ],
+    [
+     13.074633,
+     77.6101
+    ],
+    [
+     13.074661,
+     77.610109
+    ],
+    [
+     13.074637,
+     77.61019
+    ],
+    [
+     13.074608,
+     77.610181
+    ]
+   ]
+  },
+  {
+   "sl_no": 2,
+   "site_no": "2343",
+   "layout": "Arkavathy 7th Block",
+   "village": "Jakkur",
+   "area_sqm": 47.25,
+   "dims_ew": 9,
+   "dims_ns": 5.25,
+   "lat": 13.07461,
+   "lng": 77.610226,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.074637,
+     77.61019
+    ],
+    [
+     13.074613,
+     77.61027
+    ],
+    [
+     13.074583,
+     77.610261
+    ],
+    [
+     13.074608,
+     77.610181
+    ],
+    [
+     13.074637,
+     77.61019
+    ]
+   ]
+  },
+  {
+   "sl_no": 3,
+   "site_no": "1945",
+   "layout": "Arkavathy 7th Block",
+   "village": "Jakkur",
+   "area_sqm": 49.5,
+   "dims_ew": 5.5,
+   "dims_ns": 9,
+   "lat": 13.07688,
+   "lng": 77.608946,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.076907,
+     77.608986
+    ],
+    [
+     13.076828,
+     77.608962
+    ],
+    [
+     13.076857,
+     77.6089
+    ],
+    [
+     13.07693,
+     77.608935
+    ],
+    [
+     13.076907,
+     77.608986
+    ]
+   ]
+  },
+  {
+   "sl_no": 4,
+   "site_no": "2415",
+   "layout": "Arkavathy 7th Block",
+   "village": "Jakkur",
+   "area_sqm": 46.35,
+   "dims_ew": 9,
+   "dims_ns": 5.15,
+   "lat": 13.074542,
+   "lng": 77.610465,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.074535,
+     77.61042
+    ],
+    [
+     13.074573,
+     77.610431
+    ],
+    [
+     13.074549,
+     77.610511
+    ],
+    [
+     13.074511,
+     77.610499
+    ],
+    [
+     13.074535,
+     77.61042
+    ]
+   ]
+  },
+  {
+   "sl_no": 5,
+   "site_no": "2667",
+   "layout": "Arkavathy 7th Block",
+   "village": "Jakkur",
+   "area_sqm": 46.35,
+   "dims_ew": 9,
+   "dims_ns": 5.15,
+   "lat": 13.074272,
+   "lng": 77.611335,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.074244,
+     77.61137
+    ],
+    [
+     13.07427,
+     77.611291
+    ],
+    [
+     13.074299,
+     77.6113
+    ],
+    [
+     13.074275,
+     77.611379
+    ],
+    [
+     13.074244,
+     77.61137
+    ]
+   ]
+  },
+  {
+   "sl_no": 6,
+   "site_no": "3087",
+   "layout": "Arkavathy 7th Block",
+   "village": "Jakkur",
+   "area_sqm": 73.2,
+   "dims_ew": 6.1,
+   "dims_ns": 12,
+   "lat": 13.075664,
+   "lng": 77.606913,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.0756,
+     77.606932
+    ],
+    [
+     13.075613,
+     77.606889
+    ],
+    [
+     13.075737,
+     77.606864
+    ],
+    [
+     13.075705,
+     77.606966
+    ],
+    [
+     13.0756,
+     77.606932
+    ]
+   ]
+  },
+  {
+   "sl_no": 7,
+   "site_no": "1332",
+   "layout": "Arkavathy 7th Block",
+   "village": "Jakkur",
+   "area_sqm": 59.1,
+   "dims_ew": 12,
+   "dims_ns": 4.93,
+   "lat": 13.072368,
+   "lng": 77.610084,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.072326,
+     77.610128
+    ],
+    [
+     13.072339,
+     77.610017
+    ],
+    [
+     13.072419,
+     77.610042
+    ],
+    [
+     13.072387,
+     77.610148
+    ],
+    [
+     13.072326,
+     77.610128
+    ]
+   ]
+  },
+  {
+   "sl_no": 8,
+   "site_no": "2849",
+   "layout": "Arkavathy 7th Block",
+   "village": "Jakkur",
+   "area_sqm": 45,
+   "dims_ew": 9,
+   "dims_ns": 5,
+   "lat": 13.077436,
+   "lng": 77.611535,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.077428,
+     77.611576
+    ],
+    [
+     13.077402,
+     77.611568
+    ],
+    [
+     13.077426,
+     77.611488
+    ],
+    [
+     13.077489,
+     77.611507
+    ],
+    [
+     13.077428,
+     77.611576
+    ]
+   ]
+  },
+  {
+   "sl_no": 9,
+   "site_no": "2888",
+   "layout": "Arkavathy 7th Block",
+   "village": "Jakkur",
+   "area_sqm": 54,
+   "dims_ew": 9,
+   "dims_ns": 6,
+   "lat": 13.077609,
+   "lng": 77.611326,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.077571,
+     77.611358
+    ],
+    [
+     13.077595,
+     77.611279
+    ],
+    [
+     13.077663,
+     77.6113
+    ],
+    [
+     13.077605,
+     77.611369
+    ],
+    [
+     13.077571,
+     77.611358
+    ]
+   ]
+  },
+  {
+   "sl_no": 10,
+   "site_no": "507",
+   "layout": "Anjanapura Township 1st Block",
+   "village": "Anjanapura",
+   "area_sqm": 54,
+   "dims_ew": 6,
+   "dims_ns": 9,
+   "lat": 12.85927,
+   "lng": 77.545954,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.859268,
+     77.545905
+    ],
+    [
+     12.859316,
+     77.545972
+    ],
+    [
+     12.859272,
+     77.546004
+    ],
+    [
+     12.859225,
+     77.545937
+    ],
+    [
+     12.859268,
+     77.545905
+    ]
+   ]
+  },
+  {
+   "sl_no": 11,
+   "site_no": "470",
+   "layout": "Anjanapura Township 1st Block",
+   "village": "Anjanapura",
+   "area_sqm": 216,
+   "dims_ew": 12,
+   "dims_ns": 18,
+   "lat": 12.858096,
+   "lng": 77.546694,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.858122,
+     77.546598
+    ],
+    [
+     12.858193,
+     77.546681
+    ],
+    [
+     12.85807,
+     77.54679
+    ],
+    [
+     12.857999,
+     77.546706
+    ],
+    [
+     12.858122,
+     77.546598
+    ]
+   ]
+  },
+  {
+   "sl_no": 12,
+   "site_no": "241",
+   "layout": "Anjanapura Township 6th Block",
+   "village": "Anjanapura",
+   "area_sqm": 93,
+   "dims_ew": 12,
+   "dims_ns": 7.75,
+   "lat": 12.853774,
+   "lng": 77.550491,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.853757,
+     77.550424
+    ],
+    [
+     12.853832,
+     77.550456
+    ],
+    [
+     12.85379,
+     77.550558
+    ],
+    [
+     12.853715,
+     77.550526
+    ],
+    [
+     12.853757,
+     77.550424
+    ]
+   ]
+  },
+  {
+   "sl_no": 13,
+   "site_no": "223",
+   "layout": "Anjanapura Township 6th Block",
+   "village": "Anjanapura",
+   "area_sqm": 73.8,
+   "dims_ew": 12,
+   "dims_ns": 6.15,
+   "lat": 12.85516,
+   "lng": 77.550639,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.855123,
+     77.550691
+    ],
+    [
+     12.855133,
+     77.550581
+    ],
+    [
+     12.855214,
+     77.550588
+    ],
+    [
+     12.855169,
+     77.550695
+    ],
+    [
+     12.855123,
+     77.550691
+    ]
+   ]
+  },
+  {
+   "sl_no": 14,
+   "site_no": "594",
+   "layout": "Anjanapura Township 6th Block",
+   "village": "Anjanapura",
+   "area_sqm": 54,
+   "dims_ew": 6,
+   "dims_ns": 9,
+   "lat": 12.852061,
+   "lng": 77.550869,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.852028,
+     77.550833
+    ],
+    [
+     12.852105,
+     77.550851
+    ],
+    [
+     12.852093,
+     77.550905
+    ],
+    [
+     12.852016,
+     77.550887
+    ],
+    [
+     12.852028,
+     77.550833
+    ]
+   ]
+  },
+  {
+   "sl_no": 15,
+   "site_no": "944",
+   "layout": "Anjanapura Township 6th Block",
+   "village": "Anjanapura",
+   "area_sqm": 57,
+   "dims_ew": 9.5,
+   "dims_ns": 6,
+   "lat": 12.854136,
+   "lng": 77.550025,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.854111,
+     77.549971
+    ],
+    [
+     12.854167,
+     77.549975
+    ],
+    [
+     12.854161,
+     77.550086
+    ],
+    [
+     12.854106,
+     77.55007
+    ],
+    [
+     12.854111,
+     77.549971
+    ]
+   ]
+  },
+  {
+   "sl_no": 16,
+   "site_no": "945",
+   "layout": "Anjanapura Township 6th Block",
+   "village": "Anjanapura",
+   "area_sqm": 54,
+   "dims_ew": 9,
+   "dims_ns": 6,
+   "lat": 12.854082,
+   "lng": 77.550016,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.854111,
+     77.549971
+    ],
+    [
+     12.854106,
+     77.55007
+    ],
+    [
+     12.854053,
+     77.550055
+    ],
+    [
+     12.854057,
+     77.549967
+    ],
+    [
+     12.854111,
+     77.549971
+    ]
+   ]
+  },
+  {
+   "sl_no": 17,
+   "site_no": "144",
+   "layout": "Anjanapura Township 6th Block",
+   "village": "Anjanapura",
+   "area_sqm": 96,
+   "dims_ew": 8,
+   "dims_ns": 12,
+   "lat": 12.856115,
+   "lng": 77.551175,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.856083,
+     77.551113
+    ],
+    [
+     12.856182,
+     77.551157
+    ],
+    [
+     12.856151,
+     77.551229
+    ],
+    [
+     12.856046,
+     77.551199
+    ],
+    [
+     12.856083,
+     77.551113
+    ]
+   ]
+  },
+  {
+   "sl_no": 18,
+   "site_no": "151",
+   "layout": "Anjanapura Township 6th Block",
+   "village": "Anjanapura",
+   "area_sqm": 91.8,
+   "dims_ew": 7.65,
+   "dims_ns": 12,
+   "lat": 12.855857,
+   "lng": 77.551106,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.855822,
+     77.551048
+    ],
+    [
+     12.855922,
+     77.551091
+    ],
+    [
+     12.855895,
+     77.551156
+    ],
+    [
+     12.855789,
+     77.551127
+    ],
+    [
+     12.855822,
+     77.551048
+    ]
+   ]
+  },
+  {
+   "sl_no": 19,
+   "site_no": "209",
+   "layout": "Anjanapura Township 6th Block",
+   "village": "Anjanapura",
+   "area_sqm": 54,
+   "dims_ew": 9,
+   "dims_ns": 6,
+   "lat": 12.853929,
+   "lng": 77.550124,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.853912,
+     77.550077
+    ],
+    [
+     12.853973,
+     77.550092
+    ],
+    [
+     12.853951,
+     77.550176
+    ],
+    [
+     12.85388,
+     77.55015
+    ],
+    [
+     12.853912,
+     77.550077
+    ]
+   ]
+  },
+  {
+   "sl_no": 20,
+   "site_no": "258",
+   "layout": "Anjanapura Township 6th Block",
+   "village": "Anjanapura",
+   "area_sqm": 76.8,
+   "dims_ew": 12,
+   "dims_ns": 6.4,
+   "lat": 12.855118,
+   "lng": 77.550733,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.855123,
+     77.550691
+    ],
+    [
+     12.855169,
+     77.550695
+    ],
+    [
+     12.855125,
+     77.550798
+    ],
+    [
+     12.855081,
+     77.550794
+    ],
+    [
+     12.85509,
+     77.550688
+    ],
+    [
+     12.855123,
+     77.550691
+    ]
+   ]
+  },
+  {
+   "sl_no": 21,
+   "site_no": "103",
+   "layout": "Anjanapura Township 8th Block",
+   "village": "Anjanapura",
+   "area_sqm": 360,
+   "dims_ew": 24,
+   "dims_ns": 15,
+   "lat": 12.859408,
+   "lng": 77.556958,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.859473,
+     77.556848
+    ],
+    [
+     12.859478,
+     77.557064
+    ],
+    [
+     12.859342,
+     77.557069
+    ],
+    [
+     12.859338,
+     77.556853
+    ],
+    [
+     12.859473,
+     77.556848
+    ]
+   ]
+  },
+  {
+   "sl_no": 22,
+   "site_no": "654",
+   "layout": "Arkavathy 18th Block",
+   "village": "Byrathi Khan",
+   "area_sqm": 99.3,
+   "dims_ew": 8.28,
+   "dims_ns": 12,
+   "lat": 13.044183,
+   "lng": 77.648011,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.04422,
+     77.648069
+    ],
+    [
+     13.044119,
+     77.64803
+    ],
+    [
+     13.044144,
+     77.647958
+    ],
+    [
+     13.044249,
+     77.647988
+    ],
+    [
+     13.04422,
+     77.648069
+    ]
+   ]
+  },
+  {
+   "sl_no": 23,
+   "site_no": "701",
+   "layout": "Arkavathy 18th Block",
+   "village": "Byrathi Khan",
+   "area_sqm": 50.4,
+   "dims_ew": 12,
+   "dims_ns": 4.2,
+   "lat": 13.043643,
+   "lng": 77.648144,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.043699,
+     77.648079
+    ],
+    [
+     13.043657,
+     77.648198
+    ],
+    [
+     13.043616,
+     77.648205
+    ],
+    [
+     13.043599,
+     77.648096
+    ],
+    [
+     13.043699,
+     77.648079
+    ]
+   ]
+  },
+  {
+   "sl_no": 25,
+   "site_no": "BK36",
+   "layout": "Arkavathy 18th Block",
+   "village": "Byrathi Khan",
+   "area_sqm": 90,
+   "dims_ew": 12,
+   "dims_ns": 7.5,
+   "lat": 13.043453,
+   "lng": 77.64867,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.04347,
+     77.648723
+    ],
+    [
+     13.043425,
+     77.648731
+    ],
+    [
+     13.043406,
+     77.648622
+    ],
+    [
+     13.043512,
+     77.648603
+    ],
+    [
+     13.04347,
+     77.648723
+    ]
+   ]
+  },
+  {
+   "sl_no": 24,
+   "site_no": "BK48",
+   "layout": "Arkavathy 18th Block",
+   "village": "Byrathi Khan",
+   "area_sqm": 97.8,
+   "dims_ew": 12,
+   "dims_ns": 8.15,
+   "lat": 13.043406,
+   "lng": 77.648779,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.043425,
+     77.648731
+    ],
+    [
+     13.04347,
+     77.648723
+    ],
+    [
+     13.043428,
+     77.648841
+    ],
+    [
+     13.043364,
+     77.648852
+    ],
+    [
+     13.043345,
+     77.648745
+    ],
+    [
+     13.043425,
+     77.648731
+    ]
+   ]
+  },
+  {
+   "sl_no": 26,
+   "site_no": "599",
+   "layout": "Arkavathy 18th Block",
+   "village": "Byrathi Khan",
+   "area_sqm": 75,
+   "dims_ew": 6.25,
+   "dims_ns": 12,
+   "lat": 13.045004,
+   "lng": 77.648646,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.045047,
+     77.648687
+    ],
+    [
+     13.044945,
+     77.64865
+    ],
+    [
+     13.044972,
+     77.648572
+    ],
+    [
+     13.045051,
+     77.648675
+    ],
+    [
+     13.045047,
+     77.648687
+    ]
+   ]
+  },
+  {
+   "sl_no": 28,
+   "site_no": "HN338",
+   "layout": "Arkavathy 20th Block",
+   "village": "Hennur",
+   "area_sqm": 96,
+   "dims_ew": 12,
+   "dims_ns": 8,
+   "lat": 13.041598,
+   "lng": 77.633449,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.041604,
+     77.633505
+    ],
+    [
+     13.041567,
+     77.633502
+    ],
+    [
+     13.041577,
+     77.633392
+    ],
+    [
+     13.041644,
+     77.633398
+    ],
+    [
+     13.041604,
+     77.633505
+    ]
+   ]
+  },
+  {
+   "sl_no": 27,
+   "site_no": "HN316",
+   "layout": "Arkavathy 20th Block",
+   "village": "Hennur",
+   "area_sqm": 84,
+   "dims_ew": 12,
+   "dims_ns": 7,
+   "lat": 13.041658,
+   "lng": 77.63326,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.041622,
+     77.633313
+    ],
+    [
+     13.041633,
+     77.633201
+    ],
+    [
+     13.041706,
+     77.633208
+    ],
+    [
+     13.041671,
+     77.633318
+    ],
+    [
+     13.041622,
+     77.633313
+    ]
+   ]
+  },
+  {
+   "sl_no": 29,
+   "site_no": "735",
+   "layout": "Arkavathy 19th Block",
+   "village": "Challakere",
+   "area_sqm": 90,
+   "dims_ew": 7.5,
+   "dims_ns": 12,
+   "lat": 13.031837,
+   "lng": 77.647372,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.031811,
+     77.64732
+    ],
+    [
+     13.031904,
+     77.647333
+    ],
+    [
+     13.031796,
+     77.647462
+    ],
+    [
+     13.031811,
+     77.64732
+    ]
+   ]
+  },
+  {
+   "sl_no": 30,
+   "site_no": "JK351",
+   "layout": "Arkavathy Layout 2nd Block",
+   "village": "Sampigehalli",
+   "area_sqm": 377.15,
+   "dims_ew": 9,
+   "dims_ns": 41.9,
+   "lat": 13.080053,
+   "lng": 77.613764,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.080047,
+     77.61366
+    ],
+    [
+     13.080127,
+     77.613692
+    ],
+    [
+     13.080061,
+     77.613864
+    ],
+    [
+     13.079978,
+     77.61384
+    ],
+    [
+     13.080047,
+     77.61366
+    ]
+   ]
+  },
+  {
+   "sl_no": 31,
+   "site_no": "TS-341",
+   "layout": "Arkavathy Layout 7th Block",
+   "village": "Jakkur",
+   "area_sqm": 90.45,
+   "dims_ew": 9,
+   "dims_ns": 10.05,
+   "lat": 13.074981,
+   "lng": 77.607285,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.074908,
+     77.607259
+    ],
+    [
+     13.075057,
+     77.607222
+    ],
+    [
+     13.075028,
+     77.607317
+    ],
+    [
+     13.074929,
+     77.607343
+    ],
+    [
+     13.074908,
+     77.607259
+    ]
+   ]
+  },
+  {
+   "sl_no": 32,
+   "site_no": "230",
+   "layout": "Arkavathy 15th Block",
+   "village": "Thanisandra",
+   "area_sqm": 56.7,
+   "dims_ew": 6.3,
+   "dims_ns": 9,
+   "lat": 13.046126,
+   "lng": 77.633033,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.046174,
+     77.633011
+    ],
+    [
+     13.046166,
+     77.633066
+    ],
+    [
+     13.046078,
+     77.633051
+    ],
+    [
+     13.046085,
+     77.633005
+    ],
+    [
+     13.046174,
+     77.633011
+    ]
+   ]
+  },
+  {
+   "sl_no": 33,
+   "site_no": "243",
+   "layout": "Arkavathy 16th Block",
+   "village": "Thanisandra",
+   "area_sqm": 48.6,
+   "dims_ew": 9,
+   "dims_ns": 5.4,
+   "lat": 13.049498,
+   "lng": 77.632588,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.04946,
+     77.632622
+    ],
+    [
+     13.049476,
+     77.632541
+    ],
+    [
+     13.049533,
+     77.632553
+    ],
+    [
+     13.049523,
+     77.632635
+    ],
+    [
+     13.04946,
+     77.632622
+    ]
+   ]
+  },
+  {
+   "sl_no": 34,
+   "site_no": "GH111A",
+   "layout": "Arkavathy 16th Block",
+   "village": "Thanisandra",
+   "area_sqm": 53.1,
+   "dims_ew": 9,
+   "dims_ns": 5.9,
+   "lat": 13.049485,
+   "lng": 77.63267,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.049523,
+     77.632635
+    ],
+    [
+     13.049514,
+     77.632718
+    ],
+    [
+     13.049443,
+     77.632704
+    ],
+    [
+     13.04946,
+     77.632622
+    ],
+    [
+     13.049523,
+     77.632635
+    ]
+   ]
+  },
+  {
+   "sl_no": 35,
+   "site_no": "GH143",
+   "layout": "Arkavathy 17th Block",
+   "village": "Geddalahalli",
+   "area_sqm": 87,
+   "dims_ew": 12,
+   "dims_ns": 7.25,
+   "lat": 13.043925,
+   "lng": 77.638992,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.043954,
+     77.639051
+    ],
+    [
+     13.043885,
+     77.639048
+    ],
+    [
+     13.043901,
+     77.638934
+    ],
+    [
+     13.043959,
+     77.638936
+    ],
+    [
+     13.043954,
+     77.639051
+    ]
+   ]
+  },
+  {
+   "sl_no": 38,
+   "site_no": "1371",
+   "layout": "Arkavathy 17th Block",
+   "village": "K.Narayanapura",
+   "area_sqm": 54,
+   "dims_ew": 6,
+   "dims_ns": 9,
+   "lat": 13.056256,
+   "lng": 77.642826,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.056214,
+     77.642799
+    ],
+    [
+     13.056296,
+     77.642797
+    ],
+    [
+     13.056298,
+     77.642852
+    ],
+    [
+     13.056217,
+     77.642855
+    ],
+    [
+     13.056214,
+     77.642799
+    ]
+   ]
+  },
+  {
+   "sl_no": 39,
+   "site_no": "8A",
+   "layout": "Arkavathy 19th Block",
+   "village": "Challakere",
+   "area_sqm": 54,
+   "dims_ew": 9,
+   "dims_ns": 6,
+   "lat": 13.027693,
+   "lng": 77.646601,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.027726,
+     77.646661
+    ],
+    [
+     13.027661,
+     77.646604
+    ],
+    [
+     13.027647,
+     77.646561
+    ],
+    [
+     13.02774,
+     77.646579
+    ],
+    [
+     13.027726,
+     77.646661
+    ]
+   ]
+  },
+  {
+   "sl_no": 41,
+   "site_no": "28",
+   "layout": "Arkavathy 19th Block",
+   "village": "Challakere",
+   "area_sqm": 51.75,
+   "dims_ew": 9,
+   "dims_ns": 5.75,
+   "lat": 13.02758,
+   "lng": 77.64633,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.027536,
+     77.646288
+    ],
+    [
+     13.027569,
+     77.646294
+    ],
+    [
+     13.027622,
+     77.646304
+    ],
+    [
+     13.027607,
+     77.646386
+    ],
+    [
+     13.027569,
+     77.646378
+    ],
+    [
+     13.027536,
+     77.646288
+    ]
+   ]
+  },
+  {
+   "sl_no": 40,
+   "site_no": "29",
+   "layout": "Arkavathy 19th Block",
+   "village": "Challakere",
+   "area_sqm": 45,
+   "dims_ew": 9,
+   "dims_ns": 5,
+   "lat": 13.027548,
+   "lng": 77.646249,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.027569,
+     77.646294
+    ],
+    [
+     13.027536,
+     77.646288
+    ],
+    [
+     13.027504,
+     77.646199
+    ],
+    [
+     13.027583,
+     77.646214
+    ],
+    [
+     13.027569,
+     77.646294
+    ]
+   ]
+  },
+  {
+   "sl_no": 42,
+   "site_no": "697",
+   "layout": "Arkavathy 19th Block",
+   "village": "Challakere",
+   "area_sqm": 49.35,
+   "dims_ew": 4.2,
+   "dims_ns": 11.75,
+   "lat": 13.031542,
+   "lng": 77.64746,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.031593,
+     77.647497
+    ],
+    [
+     13.031485,
+     77.647467
+    ],
+    [
+     13.03149,
+     77.647431
+    ],
+    [
+     13.0316,
+     77.647447
+    ],
+    [
+     13.031593,
+     77.647497
+    ]
+   ]
+  },
+  {
+   "sl_no": 43,
+   "site_no": "146",
+   "layout": "Arkavathy 19th Block",
+   "village": "Challakere",
+   "area_sqm": 45.45,
+   "dims_ew": 9,
+   "dims_ns": 5.05,
+   "lat": 13.027517,
+   "lng": 77.645318,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.027535,
+     77.645363
+    ],
+    [
+     13.02748,
+     77.645354
+    ],
+    [
+     13.027501,
+     77.645272
+    ],
+    [
+     13.02755,
+     77.645282
+    ],
+    [
+     13.027535,
+     77.645363
+    ]
+   ]
+  },
+  {
+   "sl_no": 44,
+   "site_no": "1166",
+   "layout": "Arkavathy 19th Block",
+   "village": "Challakere",
+   "area_sqm": 49.5,
+   "dims_ew": 5.5,
+   "dims_ns": 9,
+   "lat": 13.033673,
+   "lng": 77.645451,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.033714,
+     77.645464
+    ],
+    [
+     13.033631,
+     77.645471
+    ],
+    [
+     13.033633,
+     77.645433
+    ],
+    [
+     13.033715,
+     77.645436
+    ],
+    [
+     13.033714,
+     77.645464
+    ]
+   ]
+  },
+  {
+   "sl_no": 45,
+   "site_no": "CH51",
+   "layout": "Arkavathy 19th Block",
+   "village": "Challakere",
+   "area_sqm": 43.2,
+   "dims_ew": 3.6,
+   "dims_ns": 12,
+   "lat": 13.034202,
+   "lng": 77.643197,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.034255,
+     77.643212
+    ],
+    [
+     13.03415,
+     77.643221
+    ],
+    [
+     13.034148,
+     77.643177
+    ],
+    [
+     13.034254,
+     77.643177
+    ],
+    [
+     13.034255,
+     77.643212
+    ]
+   ]
+  },
+  {
+   "sl_no": 46,
+   "site_no": "463",
+   "layout": "Arkavathy 19th Block",
+   "village": "Challakere",
+   "area_sqm": 54,
+   "dims_ew": 6,
+   "dims_ns": 9,
+   "lat": 13.028454,
+   "lng": 77.645776,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.028396,
+     77.645807
+    ],
+    [
+     13.02841,
+     77.645726
+    ],
+    [
+     13.028512,
+     77.645746
+    ],
+    [
+     13.0285,
+     77.645827
+    ],
+    [
+     13.028396,
+     77.645807
+    ]
+   ]
+  },
+  {
+   "sl_no": 47,
+   "site_no": "SH211A",
+   "layout": "Arkavathy 3rd Block",
+   "village": "Sampigehalli",
+   "area_sqm": 87,
+   "dims_ew": 7.25,
+   "dims_ns": 12,
+   "lat": 13.07492,
+   "lng": 77.624281,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.074864,
+     77.624246
+    ],
+    [
+     13.074984,
+     77.624261
+    ],
+    [
+     13.074976,
+     77.624324
+    ],
+    [
+     13.074858,
+     77.624291
+    ],
+    [
+     13.074864,
+     77.624246
+    ]
+   ]
+  },
+  {
+   "sl_no": 49,
+   "site_no": "KNP364",
+   "layout": "Arkavathy 5th Block",
+   "village": "K.Narayanapura",
+   "area_sqm": 54,
+   "dims_ew": 6,
+   "dims_ns": 9,
+   "lat": 13.061833,
+   "lng": 77.644608,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.061793,
+     77.644579
+    ],
+    [
+     13.061875,
+     77.644581
+    ],
+    [
+     13.061873,
+     77.644636
+    ],
+    [
+     13.061792,
+     77.644634
+    ],
+    [
+     13.061793,
+     77.644579
+    ]
+   ]
+  },
+  {
+   "sl_no": 50,
+   "site_no": "1130",
+   "layout": "Banashankari 6th Stage 5th Block",
+   "village": "Hemmigepura",
+   "area_sqm": 82.8,
+   "dims_ew": 12,
+   "dims_ns": 6.9,
+   "lat": 12.875647,
+   "lng": 77.508108,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.875576,
+     77.508157
+    ],
+    [
+     12.875645,
+     77.508053
+    ],
+    [
+     12.875688,
+     77.508057
+    ],
+    [
+     12.875678,
+     77.508167
+    ],
+    [
+     12.875576,
+     77.508157
+    ]
+   ]
+  },
+  {
+   "sl_no": 51,
+   "site_no": "1142",
+   "layout": "Banashankari 6th Stage 5th Block",
+   "village": "Hemmigepura",
+   "area_sqm": 56.25,
+   "dims_ew": 6.25,
+   "dims_ns": 9,
+   "lat": 12.875854,
+   "lng": 77.50778,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.875803,
+     77.507784
+    ],
+    [
+     12.875834,
+     77.507735
+    ],
+    [
+     12.875907,
+     77.507772
+    ],
+    [
+     12.875871,
+     77.507829
+    ],
+    [
+     12.875803,
+     77.507784
+    ]
+   ]
+  },
+  {
+   "sl_no": 52,
+   "site_no": "1141",
+   "layout": "Banashankari 6th Stage 5th Block",
+   "village": "Hemmigepura",
+   "area_sqm": 90,
+   "dims_ew": 12,
+   "dims_ns": 7.5,
+   "lat": 12.876533,
+   "lng": 77.508194,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.876572,
+     77.508254
+    ],
+    [
+     12.876488,
+     77.508245
+    ],
+    [
+     12.876498,
+     77.508135
+    ],
+    [
+     12.876577,
+     77.508143
+    ],
+    [
+     12.876572,
+     77.508254
+    ]
+   ]
+  },
+  {
+   "sl_no": 53,
+   "site_no": "1037",
+   "layout": "Banashankari 6th Stage 5th Block",
+   "village": "Lingadheeranahall",
+   "area_sqm": 83.02,
+   "dims_ew": 9,
+   "dims_ns": 9.23,
+   "lat": 12.877463,
+   "lng": 77.508597,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.877439,
+     77.508542
+    ],
+    [
+     12.877501,
+     77.508567
+    ],
+    [
+     12.877503,
+     77.508658
+    ],
+    [
+     12.877408,
+     77.50862
+    ],
+    [
+     12.877439,
+     77.508542
+    ]
+   ]
+  },
+  {
+   "sl_no": 36,
+   "site_no": "KNP153",
+   "layout": "Arkavathy 17th Block",
+   "village": "Geddalahalli",
+   "area_sqm": 62.55,
+   "dims_ew": 9,
+   "dims_ns": 6.95,
+   "lat": 13.043744,
+   "lng": 77.639608,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.043779,
+     77.639651
+    ],
+    [
+     13.043688,
+     77.639647
+    ],
+    [
+     13.043726,
+     77.639566
+    ],
+    [
+     13.043783,
+     77.639568
+    ],
+    [
+     13.043779,
+     77.639651
+    ]
+   ]
+  },
+  {
+   "sl_no": 37,
+   "site_no": "22DA",
+   "layout": "Arkavathy 17th Block",
+   "village": "K.Narayanapura",
+   "area_sqm": 93.4,
+   "dims_ew": 12.25,
+   "dims_ns": 7.63,
+   "lat": 13.057708,
+   "lng": 77.645411,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.057754,
+     77.645455
+    ],
+    [
+     13.057692,
+     77.645476
+    ],
+    [
+     13.057664,
+     77.645365
+    ],
+    [
+     13.057722,
+     77.645347
+    ],
+    [
+     13.057754,
+     77.645455
+    ]
+   ]
+  },
+  {
+   "sl_no": 54,
+   "site_no": "1022",
+   "layout": "Banashankari 6th Stage 5th Block",
+   "village": "Lingadheeranahall",
+   "area_sqm": 81.6,
+   "dims_ew": 6.8,
+   "dims_ns": 12,
+   "lat": 12.877672,
+   "lng": 77.508108,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.877726,
+     77.508145
+    ],
+    [
+     12.877617,
+     77.508138
+    ],
+    [
+     12.877618,
+     77.508074
+    ],
+    [
+     12.877726,
+     77.508075
+    ],
+    [
+     12.877726,
+     77.508145
+    ]
+   ]
+  },
+  {
+   "sl_no": 55,
+   "site_no": "1217",
+   "layout": "Banashankari 6th Stage 5th Block",
+   "village": "Lingadheeranahall",
+   "area_sqm": 60,
+   "dims_ew": 12,
+   "dims_ns": 5,
+   "lat": 12.87634,
+   "lng": 77.507025,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.87639,
+     77.506988
+    ],
+    [
+     12.876345,
+     77.507088
+    ],
+    [
+     12.876281,
+     77.507058
+    ],
+    [
+     12.876344,
+     77.506966
+    ],
+    [
+     12.87639,
+     77.506988
+    ]
+   ]
+  },
+  {
+   "sl_no": 56,
+   "site_no": "1223",
+   "layout": "Banashankari 6th Stage 5th Block",
+   "village": "Lingadheeranahall",
+   "area_sqm": 66,
+   "dims_ew": 12,
+   "dims_ns": 5.5,
+   "lat": 12.87676,
+   "lng": 77.507223,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.876808,
+     77.507185
+    ],
+    [
+     12.876758,
+     77.507283
+    ],
+    [
+     12.876714,
+     77.507262
+    ],
+    [
+     12.876759,
+     77.507162
+    ],
+    [
+     12.876808,
+     77.507185
+    ]
+   ]
+  },
+  {
+   "sl_no": 57,
+   "site_no": "1207",
+   "layout": "Banashankari 6th Stage 5th Block",
+   "village": "Lingadheeranahall",
+   "area_sqm": 54,
+   "dims_ew": 9,
+   "dims_ns": 6,
+   "lat": 12.876667,
+   "lng": 77.507399,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.876678,
+     77.50745
+    ],
+    [
+     12.87662,
+     77.507422
+    ],
+    [
+     12.876656,
+     77.507347
+    ],
+    [
+     12.876713,
+     77.507375
+    ],
+    [
+     12.876678,
+     77.50745
+    ]
+   ]
+  },
+  {
+   "sl_no": 58,
+   "site_no": "1206",
+   "layout": "Banashankari 6th Stage 5th Block",
+   "village": "Lingadheeranahall",
+   "area_sqm": 54,
+   "dims_ew": 9,
+   "dims_ns": 6,
+   "lat": 12.876632,
+   "lng": 77.507473,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.876678,
+     77.50745
+    ],
+    [
+     12.876643,
+     77.507525
+    ],
+    [
+     12.876585,
+     77.507496
+    ],
+    [
+     12.87662,
+     77.507422
+    ],
+    [
+     12.876678,
+     77.50745
+    ]
+   ]
+  },
+  {
+   "sl_no": 61,
+   "site_no": "719",
+   "layout": "BTM 4th Phase 2nd Block",
+   "village": "Devarachikkanahalli",
+   "area_sqm": 72.53,
+   "dims_ew": 5.95,
+   "dims_ns": 12.19,
+   "lat": 12.884634,
+   "lng": 77.617055,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.88468,
+     77.617102
+    ],
+    [
+     12.884571,
+     77.617069
+    ],
+    [
+     12.884592,
+     77.616993
+    ],
+    [
+     12.884693,
+     77.617056
+    ],
+    [
+     12.88468,
+     77.617102
+    ]
+   ]
+  },
+  {
+   "sl_no": 62,
+   "site_no": "743",
+   "layout": "BTM 4th Phase 2nd Block",
+   "village": "Devarachikkanahalli",
+   "area_sqm": 77.4,
+   "dims_ew": 6.35,
+   "dims_ns": 12.19,
+   "lat": 12.884199,
+   "lng": 77.616802,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.88424,
+     77.616853
+    ],
+    [
+     12.884137,
+     77.616819
+    ],
+    [
+     12.884159,
+     77.616745
+    ],
+    [
+     12.884258,
+     77.616792
+    ],
+    [
+     12.88424,
+     77.616853
+    ]
+   ]
+  },
+  {
+   "sl_no": 63,
+   "site_no": "942",
+   "layout": "BTM 4th Phase 2nd Block",
+   "village": "Devarachikkanahalli",
+   "area_sqm": 65.35,
+   "dims_ew": 7.15,
+   "dims_ns": 9.14,
+   "lat": 12.885111,
+   "lng": 77.615198,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.885147,
+     77.615246
+    ],
+    [
+     12.885066,
+     77.615238
+    ],
+    [
+     12.885074,
+     77.615165
+    ],
+    [
+     12.885158,
+     77.615142
+    ],
+    [
+     12.885147,
+     77.615246
+    ]
+   ]
+  },
+  {
+   "sl_no": 64,
+   "site_no": "287",
+   "layout": "BTM 6th Stage 1st Phase",
+   "village": "Ulimavu",
+   "area_sqm": 222.83,
+   "dims_ew": 12.19,
+   "dims_ns": 18.28,
+   "lat": 12.871484,
+   "lng": 77.600968,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.871378,
+     77.600891
+    ],
+    [
+     12.871598,
+     77.600905
+    ],
+    [
+     12.87159,
+     77.601045
+    ],
+    [
+     12.87137,
+     77.601031
+    ],
+    [
+     12.871378,
+     77.600891
+    ]
+   ]
+  },
+  {
+   "sl_no": 65,
+   "site_no": "291",
+   "layout": "BTM 6th Stage 1st Phase",
+   "village": "Ulimavu",
+   "area_sqm": 222.83,
+   "dims_ew": 12.19,
+   "dims_ns": 18.28,
+   "lat": 12.871518,
+   "lng": 77.600408,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.871632,
+     77.600345
+    ],
+    [
+     12.871623,
+     77.600485
+    ],
+    [
+     12.871404,
+     77.600471
+    ],
+    [
+     12.871412,
+     77.600331
+    ],
+    [
+     12.871632,
+     77.600345
+    ]
+   ]
+  },
+  {
+   "sl_no": 66,
+   "site_no": "292",
+   "layout": "BTM 6th Stage 1st Phase",
+   "village": "Ulimavu",
+   "area_sqm": 222.83,
+   "dims_ew": 12.19,
+   "dims_ns": 18.28,
+   "lat": 12.871526,
+   "lng": 77.600268,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.871632,
+     77.600345
+    ],
+    [
+     12.871412,
+     77.600331
+    ],
+    [
+     12.87142,
+     77.600191
+    ],
+    [
+     12.87164,
+     77.600205
+    ],
+    [
+     12.871632,
+     77.600345
+    ]
+   ]
+  },
+  {
+   "sl_no": 67,
+   "site_no": "1379/D",
+   "layout": "Anjanapura Layout Further Extension 10th Block",
+   "village": "Gollahalli",
+   "area_sqm": 54,
+   "dims_ew": 9,
+   "dims_ns": 6,
+   "lat": 12.849483,
+   "lng": 77.567744,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.849496,
+     77.567798
+    ],
+    [
+     12.849446,
+     77.567783
+    ],
+    [
+     12.849471,
+     77.567691
+    ],
+    [
+     12.849521,
+     77.567706
+    ],
+    [
+     12.849496,
+     77.567798
+    ]
+   ]
+  },
+  {
+   "sl_no": 68,
+   "site_no": "1371",
+   "layout": "Anjanapura Layout Further Extension 10th Block",
+   "village": "Kothanur",
+   "area_sqm": 54,
+   "dims_ew": 9,
+   "dims_ns": 6,
+   "lat": 12.849411,
+   "lng": 77.568168,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.849427,
+     77.568214
+    ],
+    [
+     12.849375,
+     77.568201
+    ],
+    [
+     12.849395,
+     77.568121
+    ],
+    [
+     12.849447,
+     77.568135
+    ],
+    [
+     12.849427,
+     77.568214
+    ]
+   ]
+  },
+  {
+   "sl_no": 69,
+   "site_no": "373",
+   "layout": "Banashankari 6th Stage Further Extension",
+   "village": "4th T Block, Thalaghattapura",
+   "area_sqm": 216,
+   "dims_ew": 12,
+   "dims_ns": 18,
+   "lat": 12.866524,
+   "lng": 77.528373,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.866453,
+     77.528297
+    ],
+    [
+     12.86661,
+     77.52834
+    ],
+    [
+     12.866594,
+     77.52845
+    ],
+    [
+     12.866438,
+     77.528406
+    ],
+    [
+     12.866453,
+     77.528297
+    ]
+   ]
+  },
+  {
+   "sl_no": 70,
+   "site_no": "1165",
+   "layout": "Sir M. Visvesvaraya Layout Further Extension",
+   "village": "7th Block, Gidadakonenahalli",
+   "area_sqm": 99,
+   "dims_ew": 12,
+   "dims_ns": 8.25,
+   "lat": 12.970613,
+   "lng": 77.485069,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.970673,
+     77.485031
+    ],
+    [
+     12.970636,
+     77.485136
+    ],
+    [
+     12.970554,
+     77.485106
+    ],
+    [
+     12.970589,
+     77.485001
+    ],
+    [
+     12.970673,
+     77.485031
+    ]
+   ]
+  },
+  {
+   "sl_no": 71,
+   "site_no": "384",
+   "layout": "JP Nagar 9th Phase",
+   "village": "3rd Stage, Alahalli",
+   "area_sqm": 222.83,
+   "dims_ew": 12.19,
+   "dims_ns": 18.28,
+   "lat": 12.870194,
+   "lng": 77.560189,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.870127,
+     77.560115
+    ],
+    [
+     12.870287,
+     77.560155
+    ],
+    [
+     12.870262,
+     77.560264
+    ],
+    [
+     12.870101,
+     77.560224
+    ],
+    [
+     12.870127,
+     77.560115
+    ]
+   ]
+  },
+  {
+   "sl_no": 72,
+   "site_no": "403",
+   "layout": "JP Nagar 9th Phase",
+   "village": "3rd Stage, Alahalli",
+   "area_sqm": 222.83,
+   "dims_ew": 12.19,
+   "dims_ns": 18.28,
+   "lat": 12.870085,
+   "lng": 77.559931,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.869992,
+     77.559965
+    ],
+    [
+     12.870018,
+     77.559856
+    ],
+    [
+     12.870178,
+     77.559896
+    ],
+    [
+     12.870152,
+     77.560006
+    ],
+    [
+     12.869992,
+     77.559965
+    ]
+   ]
+  },
+  {
+   "sl_no": 73,
+   "site_no": "404",
+   "layout": "JP Nagar 9th Phase",
+   "village": "3rd Stage, Alahalli",
+   "area_sqm": 222.83,
+   "dims_ew": 12.19,
+   "dims_ns": 18.28,
+   "lat": 12.870059,
+   "lng": 77.56004,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.869992,
+     77.559965
+    ],
+    [
+     12.870152,
+     77.560006
+    ],
+    [
+     12.870127,
+     77.560115
+    ],
+    [
+     12.869966,
+     77.560075
+    ],
+    [
+     12.869992,
+     77.559965
+    ]
+   ]
+  },
+  {
+   "sl_no": 76,
+   "site_no": "117/A",
+   "layout": "JP Nagar 9th Phase",
+   "village": "3rd Block, Alahalli",
+   "area_sqm": 44.78,
+   "dims_ew": 9.14,
+   "dims_ns": 4.9,
+   "lat": 12.87173,
+   "lng": 77.561413,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.871699,
+     77.561449
+    ],
+    [
+     12.871716,
+     77.561366
+    ],
+    [
+     12.871761,
+     77.561376
+    ],
+    [
+     12.871744,
+     77.561459
+    ],
+    [
+     12.871699,
+     77.561449
+    ]
+   ]
+  },
+  {
+   "sl_no": 77,
+   "site_no": "118/A",
+   "layout": "JP Nagar 9th Phase",
+   "village": "3rd Block, Alahalli",
+   "area_sqm": 44.78,
+   "dims_ew": 9.14,
+   "dims_ns": 4.9,
+   "lat": 12.871713,
+   "lng": 77.561495,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.871699,
+     77.561449
+    ],
+    [
+     12.871744,
+     77.561459
+    ],
+    [
+     12.871727,
+     77.561541
+    ],
+    [
+     12.871682,
+     77.561531
+    ],
+    [
+     12.871699,
+     77.561449
+    ]
+   ]
+  },
+  {
+   "sl_no": 78,
+   "site_no": "2725",
+   "layout": "Kumaraswamy Layout 2nd Stage",
+   "village": "Govinayakanahalli",
+   "area_sqm": 90,
+   "dims_ew": 7.5,
+   "dims_ns": 12,
+   "lat": 12.90243,
+   "lng": 77.564026,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.902385,
+     77.564057
+    ],
+    [
+     12.902373,
+     77.563986
+    ],
+    [
+     12.902478,
+     77.564002
+    ],
+    [
+     12.902486,
+     77.56406
+    ],
+    [
+     12.902385,
+     77.564057
+    ]
+   ]
+  },
+  {
+   "sl_no": 79,
+   "site_no": "253",
+   "layout": "Kumaraswamy Layout 2nd Stage",
+   "village": "Govinayakanahalli",
+   "area_sqm": 37.5,
+   "dims_ew": 7.5,
+   "dims_ns": 5,
+   "lat": 12.899968,
+   "lng": 77.564793,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.899954,
+     77.564831
+    ],
+    [
+     12.899929,
+     77.564801
+    ],
+    [
+     12.899981,
+     77.564753
+    ],
+    [
+     12.900007,
+     77.564788
+    ],
+    [
+     12.899954,
+     77.564831
+    ]
+   ]
+  },
+  {
+   "sl_no": 80,
+   "site_no": "252",
+   "layout": "Kumaraswamy Layout 2nd Stage",
+   "village": "Govinayakanahalli",
+   "area_sqm": 45,
+   "dims_ew": 6,
+   "dims_ns": 7.5,
+   "lat": 12.899949,
+   "lng": 77.564644,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.899953,
+     77.564689
+    ],
+    [
+     12.899908,
+     77.564631
+    ],
+    [
+     12.899945,
+     77.5646
+    ],
+    [
+     12.89999,
+     77.564658
+    ],
+    [
+     12.899953,
+     77.564689
+    ]
+   ]
+  },
+  {
+   "sl_no": 81,
+   "site_no": "2383",
+   "layout": "Kumaraswamy Layout 2nd Stage",
+   "village": "Govinayakanahalli",
+   "area_sqm": 112.5,
+   "dims_ew": 18,
+   "dims_ns": 11.25,
+   "lat": 12.901984,
+   "lng": 77.561651,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.901991,
+     77.561798
+    ],
+    [
+     12.901888,
+     77.561673
+    ],
+    [
+     12.902019,
+     77.561555
+    ],
+    [
+     12.902039,
+     77.56158
+    ],
+    [
+     12.901991,
+     77.561798
+    ]
+   ]
+  },
+  {
+   "sl_no": 82,
+   "site_no": "3822",
+   "layout": "Kumaraswamy Layout 2nd Stage",
+   "village": "Govinayakanahalli",
+   "area_sqm": 112.5,
+   "dims_ew": 6.5,
+   "dims_ns": 11.25,
+   "lat": 12.904091,
+   "lng": 77.556231,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.904115,
+     77.556279
+    ],
+    [
+     12.904039,
+     77.556243
+    ],
+    [
+     12.904068,
+     77.55618
+    ],
+    [
+     12.904141,
+     77.556222
+    ],
+    [
+     12.904115,
+     77.556279
+    ]
+   ]
+  },
+  {
+   "sl_no": 83,
+   "site_no": "36",
+   "layout": "Sir M. Visvesvaraya Layout 1st Block",
+   "village": "Kengeri",
+   "area_sqm": 192.6,
+   "dims_ew": 12,
+   "dims_ns": 16.05,
+   "lat": 12.920624,
+   "lng": 77.478161,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.920557,
+     77.478101
+    ],
+    [
+     12.920676,
+     77.47811
+    ],
+    [
+     12.920711,
+     77.478223
+    ],
+    [
+     12.920549,
+     77.478211
+    ],
+    [
+     12.920557,
+     77.478101
+    ]
+   ]
+  },
+  {
+   "sl_no": 84,
+   "site_no": "1484",
+   "layout": "Sir M. Visvesvaraya Layout 4th Block",
+   "village": "Ramasandra",
+   "area_sqm": 190.8,
+   "dims_ew": 18,
+   "dims_ns": 10.6,
+   "lat": 12.94299,
+   "lng": 77.471794,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.942951,
+     77.471707
+    ],
+    [
+     12.943052,
+     77.471716
+    ],
+    [
+     12.94303,
+     77.471881
+    ],
+    [
+     12.942928,
+     77.471872
+    ],
+    [
+     12.942951,
+     77.471707
+    ]
+   ]
+  },
+  {
+   "sl_no": 85,
+   "site_no": "1465",
+   "layout": "Sir M. Visvesvaraya Layout 4th Block",
+   "village": "Ramasandra",
+   "area_sqm": 396,
+   "dims_ew": 24,
+   "dims_ns": 16.5,
+   "lat": 12.943261,
+   "lng": 77.471607,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.943195,
+     77.471492
+    ],
+    [
+     12.943356,
+     77.471508
+    ],
+    [
+     12.943326,
+     77.471723
+    ],
+    [
+     12.943165,
+     77.471704
+    ],
+    [
+     12.943195,
+     77.471492
+    ]
+   ]
+  },
+  {
+   "sl_no": 86,
+   "site_no": "1474",
+   "layout": "Sir M. Visvesvaraya Layout 4th Block",
+   "village": "Ramasandra",
+   "area_sqm": 147.6,
+   "dims_ew": 18,
+   "dims_ns": 8.2,
+   "lat": 12.941918,
+   "lng": 77.4717,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.941881,
+     77.471614
+    ],
+    [
+     12.941977,
+     77.471622
+    ],
+    [
+     12.941955,
+     77.471787
+    ],
+    [
+     12.941859,
+     77.471778
+    ],
+    [
+     12.941881,
+     77.471614
+    ]
+   ]
+  },
+  {
+   "sl_no": 87,
+   "site_no": "2937",
+   "layout": "Sir M. Visvesvaraya Layout 4th Block",
+   "village": "Ramasandra",
+   "area_sqm": 361.8,
+   "dims_ew": 18,
+   "dims_ns": 20.1,
+   "lat": 12.938956,
+   "lng": 77.471803,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.938908,
+     77.47172
+    ],
+    [
+     12.939018,
+     77.471727
+    ],
+    [
+     12.939,
+     77.471886
+    ],
+    [
+     12.938899,
+     77.47188
+    ],
+    [
+     12.938908,
+     77.47172
+    ]
+   ]
+  },
+  {
+   "sl_no": 88,
+   "site_no": "1793/1",
+   "layout": "Sir M. Visvesvaraya Layout 4th Block",
+   "village": "Ramasandra",
+   "area_sqm": 372,
+   "dims_ew": 15.5,
+   "dims_ns": 24,
+   "lat": 12.941578,
+   "lng": 77.471461,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.94148,
+     77.471383
+    ],
+    [
+     12.941697,
+     77.471395
+    ],
+    [
+     12.941674,
+     77.471549
+    ],
+    [
+     12.94146,
+     77.471516
+    ],
+    [
+     12.94148,
+     77.471383
+    ]
+   ]
+  },
+  {
+   "sl_no": 89,
+   "site_no": "2915",
+   "layout": "Sir M. Visvesvaraya Layout 4th Block",
+   "village": "Ramasandra",
+   "area_sqm": 139.2,
+   "dims_ew": 12,
+   "dims_ns": 11.6,
+   "lat": 12.939094,
+   "lng": 77.472269,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.939045,
+     77.472222
+    ],
+    [
+     12.939153,
+     77.472233
+    ],
+    [
+     12.939144,
+     77.472316
+    ],
+    [
+     12.939036,
+     77.472304
+    ],
+    [
+     12.939045,
+     77.472222
+    ]
+   ]
+  },
+  {
+   "sl_no": 90,
+   "site_no": "2221",
+   "layout": "Sir M. Visvesvaraya Layout 6th Block",
+   "village": "Manganahalli",
+   "area_sqm": 181.85,
+   "dims_ew": 10.1,
+   "dims_ns": 18,
+   "lat": 12.958938,
+   "lng": 77.472777,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.959037,
+     77.472726
+    ],
+    [
+     12.958987,
+     77.472878
+    ],
+    [
+     12.958833,
+     77.472825
+    ],
+    [
+     12.958864,
+     77.472729
+    ],
+    [
+     12.958968,
+     77.472727
+    ],
+    [
+     12.959037,
+     77.472726
+    ]
+   ]
+  },
+  {
+   "sl_no": 91,
+   "site_no": "2059",
+   "layout": "Sir M. Visvesvaraya Layout 6th Block",
+   "village": "Manganahalli",
+   "area_sqm": 141.6,
+   "dims_ew": 12,
+   "dims_ns": 11.8,
+   "lat": 12.960156,
+   "lng": 77.472097,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.960214,
+     77.472041
+    ],
+    [
+     12.960194,
+     77.472151
+    ],
+    [
+     12.960107,
+     77.472153
+    ],
+    [
+     12.960108,
+     77.472042
+    ],
+    [
+     12.960214,
+     77.472041
+    ]
+   ]
+  },
+  {
+   "sl_no": 93,
+   "site_no": "2564",
+   "layout": "Sir M. Visvesvaraya Layout 6th Block",
+   "village": "Manganahalli",
+   "area_sqm": 144,
+   "dims_ew": 12,
+   "dims_ns": 12,
+   "lat": 12.957771,
+   "lng": 77.473108,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.957712,
+     77.47305
+    ],
+    [
+     12.957848,
+     77.473056
+    ],
+    [
+     12.957816,
+     77.473165
+    ],
+    [
+     12.957707,
+     77.47316
+    ],
+    [
+     12.957712,
+     77.47305
+    ]
+   ]
+  },
+  {
+   "sl_no": 94,
+   "site_no": "2731/A",
+   "layout": "Sir M. Visvesvaraya Layout 6th Block",
+   "village": "Manganahalli",
+   "area_sqm": 67.8,
+   "dims_ew": 12,
+   "dims_ns": 5.65,
+   "lat": 12.956899,
+   "lng": 77.472499,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.95688,
+     77.472442
+    ],
+    [
+     12.956934,
+     77.472446
+    ],
+    [
+     12.956908,
+     77.472555
+    ],
+    [
+     12.956873,
+     77.472552
+    ],
+    [
+     12.95688,
+     77.472442
+    ]
+   ]
+  },
+  {
+   "sl_no": 95,
+   "site_no": "2609",
+   "layout": "Sir M. Visvesvaraya Layout 6th Block",
+   "village": "Ullalu",
+   "area_sqm": 187.1,
+   "dims_ew": 15.95,
+   "dims_ns": 18,
+   "lat": 12.957068,
+   "lng": 77.474669,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.957011,
+     77.474581
+    ],
+    [
+     12.957166,
+     77.474633
+    ],
+    [
+     12.95712,
+     77.474774
+    ],
+    [
+     12.956977,
+     77.474686
+    ],
+    [
+     12.957011,
+     77.474581
+    ]
+   ]
+  },
+  {
+   "sl_no": 48,
+   "site_no": "609",
+   "layout": "Arkavathy 3rd Block",
+   "village": "Venkateshpura",
+   "area_sqm": 53.94,
+   "dims_ew": 8.7,
+   "dims_ns": 6.2,
+   "lat": 13.075813,
+   "lng": 77.622147,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.075823,
+     77.62219
+    ],
+    [
+     13.075794,
+     77.622182
+    ],
+    [
+     13.075812,
+     77.622106
+    ],
+    [
+     13.075824,
+     77.622109
+    ],
+    [
+     13.075823,
+     77.62219
+    ]
+   ]
+  },
+  {
+   "sl_no": 74,
+   "site_no": "203",
+   "layout": "Jnanabharathi Layout 4th Block",
+   "village": "Nagadevanahalli",
+   "area_sqm": 85.5,
+   "dims_ew": 9,
+   "dims_ns": 9.5,
+   "lat": 12.936597,
+   "lng": 77.486413,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.936614,
+     77.486457
+    ],
+    [
+     12.936565,
+     77.48645
+    ],
+    [
+     12.936581,
+     77.486369
+    ],
+    [
+     12.936626,
+     77.486375
+    ],
+    [
+     12.936614,
+     77.486457
+    ]
+   ]
+  },
+  {
+   "sl_no": 92,
+   "site_no": "1914",
+   "layout": "Sir M. Visvesvaraya Layout 6th Block",
+   "village": "Manganahalli",
+   "area_sqm": 57.6,
+   "dims_ew": 12,
+   "dims_ns": 4.8,
+   "lat": 12.962824,
+   "lng": 77.472214,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.962862,
+     77.472151
+    ],
+    [
+     12.962859,
+     77.472286
+    ],
+    [
+     12.962785,
+     77.472275
+    ],
+    [
+     12.962791,
+     77.472144
+    ],
+    [
+     12.962862,
+     77.472151
+    ]
+   ]
+  },
+  {
+   "sl_no": 59,
+   "site_no": "780K",
+   "layout": "Banashankari 6th Stage 9th Block",
+   "village": "Hemmigepura",
+   "area_sqm": 96,
+   "dims_ew": 12,
+   "dims_ns": 8,
+   "lat": 12.888556,
+   "lng": 77.490194,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.888502,
+     77.490236
+    ],
+    [
+     12.88853,
+     77.490129
+    ],
+    [
+     12.88861,
+     77.490151
+    ],
+    [
+     12.888583,
+     77.490258
+    ],
+    [
+     12.888502,
+     77.490236
+    ]
+   ]
+  },
+  {
+   "sl_no": 60,
+   "site_no": "768/A",
+   "layout": "Banashankari 6th Stage 9th Block",
+   "village": "Hemmigepura",
+   "area_sqm": 96,
+   "dims_ew": 12,
+   "dims_ns": 8,
+   "lat": 12.888529,
+   "lng": 77.490301,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.888502,
+     77.490236
+    ],
+    [
+     12.888583,
+     77.490258
+    ],
+    [
+     12.888556,
+     77.490365
+    ],
+    [
+     12.888475,
+     77.490343
+    ],
+    [
+     12.888502,
+     77.490236
+    ]
+   ]
+  },
+  {
+   "sl_no": 75,
+   "site_no": "596",
+   "layout": "Jnanabharathi Layout 2nd Block",
+   "village": "Nagadevanahalli",
+   "area_sqm": 76,
+   "dims_ew": 15.2,
+   "dims_ns": 5,
+   "lat": 12.944211,
+   "lng": 77.493717,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     12.94423,
+     77.493802
+    ],
+    [
+     12.944152,
+     77.493774
+    ],
+    [
+     12.944191,
+     77.493633
+    ],
+    [
+     12.94427,
+     77.493658
+    ],
+    [
+     12.94423,
+     77.493802
+    ]
+   ]
+  },
+  {
+   "sl_no": 97,
+   "site_no": "414",
+   "layout": "Arkavathi Layout 1st Block",
+   "village": "Jakkur",
+   "area_sqm": 84,
+   "dims_ew": 12,
+   "dims_ns": 7,
+   "lat": 13.083752,
+   "lng": 77.607761,
+   "layer_tag": "SL NO",
+   "polygon": [
+    [
+     13.083783,
+     77.607821
+    ],
+    [
+     13.083714,
+     77.607813
+    ],
+    [
+     13.083718,
+     77.607701
+    ],
+    [
+     13.083794,
+     77.607709
+    ],
+    [
+     13.083783,
+     77.607821
+    ]
+   ]
+  }
+ ]
+}
