@@ -204,11 +204,18 @@ function searchAll(q){
       if(ok(hay))out.projects.push(pr);
     });
   }
-  // schools
-  (typeof SCHOOLS!=='undefined'?SCHOOLS.schools:[]).forEach(s=>{
-    const hay=(s.n+' '+s.loc+' '+(s.b||'')+' '+(s.z||'')).toLowerCase();
-    if(ok(hay))out.schools.push(s);
-  });
+  // schools: AI-active uses the server-returned set verbatim; otherwise keyword match.
+  const schoolAiActive=schoolMatchSet!==null&&projSearchMode==='ai';
+  if(schoolAiActive){
+    (typeof SCHOOLS!=='undefined'?SCHOOLS.schools:[]).forEach(s=>{
+      if(schoolMatchSet.has(s.n))out.schools.push(s);
+    });
+  }else{
+    (typeof SCHOOLS!=='undefined'?SCHOOLS.schools:[]).forEach(s=>{
+      const hay=(s.n+' '+s.loc+' '+(s.b||'')+' '+(s.z||'')).toLowerCase();
+      if(ok(hay))out.schools.push(s);
+    });
+  }
   // metro stations across all lines
   (typeof METRO!=='undefined'?METRO.lines:[]).forEach(line=>{
     (line.stations||[]).forEach(st=>{
@@ -216,11 +223,18 @@ function searchAll(q){
       if(ok(hay))out.stations.push({...st,line:line.name,lineShort:line.short,color:line.color});
     });
   });
-  // BDA auction sites: match on site number, layout, village, raw dims/area text
-  (typeof AUCTIONS!=='undefined'&&AUCTIONS.sites?AUCTIONS.sites:[]).forEach(a=>{
-    const hay=((a.site_no||'')+' '+(a.layout||'')+' '+(a.village||'')+' bda auction site '+(a.area_sqm||'')+' sqm').toLowerCase();
-    if(ok(hay))out.auctions.push(a);
-  });
+  // BDA auction sites: AI-active uses the server-returned set verbatim; otherwise keyword match.
+  const auctionAiActive=auctionMatchSet!==null&&projSearchMode==='ai';
+  if(auctionAiActive){
+    (typeof AUCTIONS!=='undefined'&&AUCTIONS.sites?AUCTIONS.sites:[]).forEach(a=>{
+      if(auctionMatchSet.has(String(a.site_no)))out.auctions.push(a);
+    });
+  }else{
+    (typeof AUCTIONS!=='undefined'&&AUCTIONS.sites?AUCTIONS.sites:[]).forEach(a=>{
+      const hay=((a.site_no||'')+' '+(a.layout||'')+' '+(a.village||'')+' bda auction site '+(a.area_sqm||'')+' sqm').toLowerCase();
+      if(ok(hay))out.auctions.push(a);
+    });
+  }
   return out;
 }
 // pan to a point — used by school/metro/project result clicks
@@ -741,6 +755,14 @@ function localFuzzy(q){
 
 function applyProjectSearch(matches,mode,reason){
   projMatchSet=matches;projSearchMode=mode||'';projSearchReason=reason||'';
+  // Auction/school AI filters live only while projSearchMode == 'ai'. On any
+  // transition out of AI mode (cleared, keyword fallback) drop them so the map
+  // doesn't stay in a half-filtered state. The AI success path re-applies
+  // non-null sets right after this call.
+  if(projSearchMode!=='ai'){
+    if(auctionMatchSet!==null){auctionMatchSet=null;refreshAuctions();}
+    if(schoolMatchSet!==null){schoolMatchSet=null;refreshSchools();}
+  }
   updateProjectMatchUi();refreshProjects();
   // Ensure overlay is on if user searched
   if(matches!==null&&!projectsOn)document.getElementById('buildsToggle').click();
@@ -981,11 +1003,17 @@ async function aiProjectSearch(){
     // aiAbort, so painting first would leave the placeholders under the results.
     aiAbort=null;aiStop();aiBtnBusy(false);
     const names=Array.isArray(data.matches)?data.matches:[];
-    // Only a genuine AI answer burns a free use — a keyword fallback shouldn't.
+    const auctionIds=Array.isArray(data.auctions)?data.auctions.map(String):[];
+    const schoolNames=Array.isArray(data.schools)?data.schools:[];
+    // Only a genuine AI answer burns a free use -- a keyword fallback shouldn't.
     noteAiUse();
-    track('ai_search',{mode:'ai',matches:names.length,ms:Date.now()-aiT0,
+    track('ai_search',{mode:'ai',matches:names.length,auctions:auctionIds.length,schools:schoolNames.length,ms:Date.now()-aiT0,
       tool_calls:aiToolCount,query_len:q.length,uses_left:aiUsesLeft()===Infinity?-1:aiUsesLeft()});
+    // Apply all three kinds. applyProjectSearch sets the AI mode; the auction/school
+    // helpers read projSearchMode (via their *Active flags in searchAll) so order matters.
     applyProjectSearch(new Set(names),'ai',data.reason||'');
+    applyAuctionAiMatches(auctionIds.length?auctionIds:null);
+    applySchoolAiMatches(schoolNames.length?schoolNames:null);
     renderAll();
   }catch(e){
     if(e&&e.name==='AbortError'){track('ai_search_cancelled',{ms:Date.now()-aiT0,tool_calls:aiToolCount});return;}
@@ -1033,14 +1061,44 @@ function nearbySchoolsHtml(lat,lng){
 map.createPane('schoolPane');map.getPane('schoolPane').style.zIndex=515;
 let schoolsOn=false;
 const schoolLayers=[];
+const schoolIndex=[];  // parallel to schoolLayers; holds the source school object
 SCHOOLS.schools.forEach(s=>{
   const col=SCHOOLS.boardColors[s.b]||'#888';
   const icon=L.divIcon({className:'schoolpin',iconSize:[10,10],html:'<div style="width:9px;height:9px;border-radius:50%;background:'+col+';border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5)"></div>'});
   const mk=L.marker([s.lat,s.lng],{pane:'schoolPane',icon});
   mk.bindTooltip('<b>'+s.n+'</b><br>'+s.b+' · '+s.loc,{className:'pin',direction:'top',offset:[0,-5]});
   schoolLayers.push(mk);
+  schoolIndex.push(s);
 });
-function refreshSchools(){schoolLayers.forEach(mk=>{if(schoolsOn){if(!map.hasLayer(mk))mk.addTo(map);}else if(map.hasLayer(mk))mk.remove();});}
+let schoolMatchSet=null;  // Set<school name> when AI picked some; null = no AI filter
+function refreshSchools(){
+  schoolLayers.forEach((mk,i)=>{
+    const s=schoolIndex[i];
+    const hit=schoolMatchSet!==null&&schoolMatchSet.has(s&&s.n);
+    const dim=schoolMatchSet!==null&&!hit;
+    const el=mk.getElement&&mk.getElement();
+    if(el){el.classList.toggle('hit',hit);el.classList.toggle('dim',dim);}
+    if(schoolsOn){if(!map.hasLayer(mk))mk.addTo(map);}else if(map.hasLayer(mk))mk.remove();
+  });
+  if(schoolsOn&&schoolMatchSet!==null)setTimeout(()=>{
+    schoolLayers.forEach((mk,i)=>{const el=mk.getElement&&mk.getElement();if(!el)return;
+      const s=schoolIndex[i];
+      const hit=schoolMatchSet.has(s&&s.n);
+      const dim=!hit;
+      el.classList.toggle('hit',hit);el.classList.toggle('dim',dim);});
+  },0);
+}
+// Apply an AI-returned school match set: turn the Schools layer on, store, refresh.
+function applySchoolAiMatches(names){
+  schoolMatchSet=names instanceof Set?names:(names?new Set(names):null);
+  if(schoolMatchSet&&schoolMatchSet.size>0&&!schoolsOn){
+    const btn=document.getElementById('schoolsToggle');
+    if(btn)btn.click();
+    else{schoolsOn=true;refreshSchools();}
+  }else{
+    refreshSchools();
+  }
+}
 function buildSchoolsLegend(){
   const bc=SCHOOLS.boardColors;
   document.getElementById('schoolLegend').innerHTML='<div class="lt">🏫 Schools — '+SCHOOLS.schools.length+'</div>'+
@@ -1074,6 +1132,7 @@ function auctionPopupHtml(a){
     '<div style="margin-top:6px;font-size:11px"><a href="'+AUCTIONS_URL+'" target="_blank" rel="noopener" style="color:'+AUCTION_COLOR+'">View on BDA portal →</a></div>'+
     '</div>';
 }
+const auctionIndex=[]; // parallel to auctionMarkers; holds the source auction object
 if(typeof AUCTIONS!=='undefined'&&AUCTIONS.sites){
   AUCTIONS.sites.forEach(a=>{
     if(!Number.isFinite(a.lat)||!Number.isFinite(a.lng))return;
@@ -1082,16 +1141,44 @@ if(typeof AUCTIONS!=='undefined'&&AUCTIONS.sites){
     mk.bindTooltip('<b>Site '+a.site_no+'</b><br>'+a.layout+(a.area_sqm?' · '+a.area_sqm+' sqm':''),{className:'pin',direction:'top',offset:[0,-5]});
     mk.bindPopup(auctionPopupHtml(a),{className:'pin',maxWidth:260});
     auctionMarkers.push(mk);
+    auctionIndex.push(a);
     if(a.polygon&&a.polygon.length>=3){
       const poly=L.polygon(a.polygon,{pane:'auctionPolyPane',color:AUCTION_COLOR,weight:1.2,opacity:.85,fillColor:AUCTION_COLOR,fillOpacity:.18,interactive:false});
       auctionPolys.push(poly);
     }
   });
 }
+let auctionMatchSet=null;  // Set<site_no> when AI picked some; null = no AI filter
 function refreshAuctions(){
-  auctionMarkers.forEach(mk=>{if(auctionsOn){if(!map.hasLayer(mk))mk.addTo(map);}else if(map.hasLayer(mk))mk.remove();});
+  auctionMarkers.forEach((mk,i)=>{
+    const a=auctionIndex[i];
+    const hit=auctionMatchSet!==null&&auctionMatchSet.has(String(a&&a.site_no));
+    const dim=auctionMatchSet!==null&&!hit;
+    const el=mk.getElement&&mk.getElement();
+    if(el){el.classList.toggle('hit',hit);el.classList.toggle('dim',dim);}
+    if(auctionsOn){if(!map.hasLayer(mk))mk.addTo(map);}else if(map.hasLayer(mk))mk.remove();
+  });
   const showPoly=auctionsOn&&map.getZoom()>=16;
   auctionPolys.forEach(p=>{if(showPoly){if(!map.hasLayer(p))p.addTo(map);}else if(map.hasLayer(p))p.remove();});
+  // Class application on just-added markers needs a tick for the element to exist.
+  if(auctionsOn&&auctionMatchSet!==null)setTimeout(()=>{
+    auctionMarkers.forEach((mk,i)=>{const el=mk.getElement&&mk.getElement();if(!el)return;
+      const a=auctionIndex[i];
+      const hit=auctionMatchSet.has(String(a&&a.site_no));
+      const dim=!hit;
+      el.classList.toggle('hit',hit);el.classList.toggle('dim',dim);});
+  },0);
+}
+// Apply an AI-returned auction match set: turn the BDA layer on if off, store the set, refresh.
+function applyAuctionAiMatches(siteNos){
+  auctionMatchSet=siteNos instanceof Set?siteNos:(siteNos?new Set(siteNos.map(String)):null);
+  if(auctionMatchSet&&auctionMatchSet.size>0&&!auctionsOn){
+    const btn=document.getElementById('auctionsToggle');
+    if(btn)btn.click(); // turns the layer on + updates legend display + calls refreshAuctions
+    else{auctionsOn=true;refreshAuctions();}
+  }else{
+    refreshAuctions();
+  }
 }
 map.on('zoomend',()=>{if(auctionsOn)refreshAuctions();});
 function buildAuctionLegend(){

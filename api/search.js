@@ -362,6 +362,69 @@ async function loadMetroStations() {
   return out;
 }
 
+let auctionsCache = null;
+let auctionsMetaCache = null;
+async function loadAuctions() {
+  if (auctionsCache) return auctionsCache;
+  try {
+    const p = path.join(process.cwd(), "data", "auctions.json");
+    const raw = await fs.readFile(p, "utf8");
+    const parsed = JSON.parse(raw);
+    auctionsMetaCache = parsed.meta || null;
+    auctionsCache = (parsed.sites || [])
+      .filter((a) => Number.isFinite(a.lat) && Number.isFinite(a.lng))
+      .map((a) => ({
+        site_no: String(a.site_no || ""),
+        layout: a.layout || "",
+        village: a.village || "",
+        lat: a.lat,
+        lng: a.lng,
+        area_sqm: a.area_sqm || null,
+      }));
+  } catch {
+    auctionsCache = []; // no auctions.json yet -- tool will just return empty
+  }
+  return auctionsCache;
+}
+
+let schoolsCache = null;
+async function loadSchools() {
+  if (schoolsCache) return schoolsCache;
+  const p = path.join(process.cwd(), "data", "schools.json");
+  const raw = await fs.readFile(p, "utf8");
+  const parsed = JSON.parse(raw);
+  schoolsCache = (parsed.schools || [])
+    .filter((x) => Number.isFinite(x.lat) && Number.isFinite(x.lng))
+    .map((x) => ({
+      n: x.n,
+      loc: x.loc || "",
+      lat: x.lat,
+      lng: x.lng,
+      b: x.b || "",
+      z: x.z || "",
+    }));
+  return schoolsCache;
+}
+
+function tokenContains(hay, needle) {
+  return String(hay || "").toLowerCase().includes(String(needle || "").toLowerCase());
+}
+
+// Shared implementation for "nearest items of some kind".
+// items: [{..., lat, lng}]; returns up to k closest to (lat,lng) within max_km,
+// each augmented with km; stable sort by distance ascending.
+function pickNearest(items, lat, lng, k, max_km, filterFn) {
+  const out = [];
+  for (const it of items) {
+    if (filterFn && !filterFn(it)) continue;
+    const km = haversineKm(lat, lng, it.lat, it.lng);
+    if (max_km != null && km > max_km) continue;
+    out.push({ ...it, km: +km.toFixed(2) });
+  }
+  out.sort((a, b) => a.km - b.km);
+  return out.slice(0, k);
+}
+
 // OSRM public demo: 'driving' or 'foot' (walking) profiles. Returns { minutes, km } or { error }.
 async function osrmRoute(fromLat, fromLng, toLat, toLng, profile) {
   const prof = profile === "walking" ? "foot" : "driving";
@@ -485,6 +548,46 @@ const TOOLS = [
       },
     },
   },
+  {
+    type: "function",
+    function: {
+      name: "nearest_bda_sites",
+      description:
+        "Find BDA e-auction residential sites (plots) nearest to a coordinate, filtered as requested. Returns an array of up to k sites: { site_no, layout, village, lat, lng, area_sqm, km }. BDA sites are individual plots currently up for auction on eauctions.bdakarnataka.in -- NOT apartment projects. Use this when the user asks about auction plots, BDA sites, residential land, or 'sites near X'. Do NOT use this for apartment or villa searches.",
+      parameters: {
+        type: "object",
+        properties: {
+          lat: { type: "number" },
+          lng: { type: "number" },
+          k: { type: "integer", description: "Max sites to return. Default 12, cap 40." },
+          max_km: { type: "number", description: "Optional straight-line radius in km. Omit for no cap." },
+          min_area_sqm: { type: "number", description: "Optional minimum plot area in square meters (~45 sqm = 30x40 ft, ~110 sqm = 30x40 ft corner, ~230 sqm = 50x80 ft)." },
+          max_area_sqm: { type: "number", description: "Optional maximum plot area in square meters." },
+          layout_contains: { type: "string", description: "Optional substring match against layout name (case-insensitive). Examples: 'Arkavathy', 'Anjanapura', 'Banashankari', 'JP Nagar', 'BTM', 'Kumaraswamy'." },
+        },
+        required: ["lat", "lng"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "nearest_schools",
+      description:
+        "Find reputed schools nearest to a coordinate. Returns an array of up to k schools: { n, loc, lat, lng, b (board: CBSE/ICSE/IB/IGCSE/State/Multiple), z (zone), km }. Use this for 'schools near X', 'good schools around Y', or to check whether a project / BDA site has schools nearby.",
+      parameters: {
+        type: "object",
+        properties: {
+          lat: { type: "number" },
+          lng: { type: "number" },
+          k: { type: "integer", description: "Max schools to return. Default 6, cap 20." },
+          max_km: { type: "number", description: "Optional straight-line radius in km. Omit for no cap." },
+          board: { type: "string", description: "Optional board filter: CBSE, ICSE, IB, IGCSE, State, or Multiple." },
+        },
+        required: ["lat", "lng"],
+      },
+    },
+  },
 ];
 
 async function executeTool(name, args) {
@@ -522,6 +625,33 @@ async function executeTool(name, args) {
           best = { name: s.n, line: s.line, status: s.st, km: +km.toFixed(2) };
       }
       return best || { error: "no_metro" };
+    }
+    if (name === "nearest_bda_sites") {
+      const { lat, lng, k, max_km, min_area_sqm, max_area_sqm, layout_contains } = args || {};
+      if (typeof lat !== "number" || typeof lng !== "number")
+        return { error: "bad_args" };
+      const sites = await loadAuctions();
+      if (sites.length === 0) return { sites: [], note: "no_auctions_loaded" };
+      const kk = Math.max(1, Math.min(40, k || 12));
+      const items = pickNearest(sites, lat, lng, kk, max_km ?? null, (a) => {
+        if (min_area_sqm != null && (a.area_sqm == null || a.area_sqm < min_area_sqm)) return false;
+        if (max_area_sqm != null && (a.area_sqm == null || a.area_sqm > max_area_sqm)) return false;
+        if (layout_contains && !tokenContains(a.layout + " " + a.village, layout_contains)) return false;
+        return true;
+      });
+      return { sites: items, meta: { total: sites.length, batch_id: auctionsMetaCache?.batch_id } };
+    }
+    if (name === "nearest_schools") {
+      const { lat, lng, k, max_km, board } = args || {};
+      if (typeof lat !== "number" || typeof lng !== "number")
+        return { error: "bad_args" };
+      const sch = await loadSchools();
+      const kk = Math.max(1, Math.min(20, k || 6));
+      const items = pickNearest(sch, lat, lng, kk, max_km ?? null, (x) => {
+        if (board && !tokenContains(x.b, board)) return false;
+        return true;
+      });
+      return { schools: items };
     }
     return { error: "unknown_tool" };
   } catch (e) {
@@ -602,25 +732,36 @@ function buildPrompt(projects, query) {
     .join("\n");
 
   const sys =
-    "You are a real-estate search filter for a Bangalore property map. " +
-    "Given a user query and a catalog (one project per line: index|name|builder|locality|lat|lng|type|status|price|note), " +
-    "select the project indexes that match the user's intent. " +
+    "You are a search filter for a Bangalore property map. The user can ask about three KINDS of things, and you decide which ones the query is about:" +
+    "\n  (a) Apartment/villa PROJECTS — listed one per line in the catalog below (format: index|name|builder|locality|lat|lng|type|status|price|note). These are new builds from tier-1 developers." +
+    "\n  (b) BDA e-AUCTION SITES — individual residential PLOTS currently up for auction by the Bangalore Development Authority. You read these via the nearest_bda_sites tool (they are NOT in the catalog). About 100 sites per cycle, each is a plot (roughly 45-230 sqm), not an apartment." +
+    "\n  (c) SCHOOLS — curated list of reputed schools (CBSE/ICSE/IB/IGCSE/State/Multiple boards). You read these via the nearest_schools tool." +
+    "\n\nRouting the query to the right kind(s):" +
+    "\n- 'apartment', 'builder name', 'villa', 'flat', '3BHK', '4BHK', 'launch', 'under construction', 'ready', 'sobha', 'prestige', 'brigade', 'godrej' etc. → PROJECTS only." +
+    "\n- 'BDA', 'auction', 'auction site', 'plot', 'residential site', 'site <number>', 'BDA plot', '30x40', '30x50 ft' → BDA sites. Many users say 'site' meaning a BDA plot." +
+    "\n- 'school', 'schools near X', 'good schools', board names (CBSE, ICSE, IB) → SCHOOLS." +
+    "\n- Combined queries are fine: 'BDA site near a good school' → call both tools; '3BHK near CBSE schools in Whitefield' → projects + schools." +
+    "\n- If the user did not mention BDA/auction/plot/site and did not mention schools, DO NOT return auction or school results, even if a location was mentioned. Only call those tools when the query is clearly about them." +
     "\n\nYou have tools available:" +
-    "\n- geocode(name): resolve ANY Bangalore place to lat/lng — landmark, locality, road, junction, micro-landmark or full street address" +
+    "\n- geocode(name): resolve ANY Bangalore place to lat/lng — landmark, locality, road, junction, micro-landmark or full street address. Required for every place name in the query." +
     "\n- haversine_km(lat1,lng1,lat2,lng2): cheap straight-line distance" +
     "\n- route_minutes(from,to,profile): real driving or walking minutes via OSRM (slower; only when needed)" +
     "\n- nearest_metro(lat,lng): nearest metro station + km" +
+    "\n- nearest_bda_sites(lat,lng,k?,max_km?,min_area_sqm?,max_area_sqm?,layout_contains?): up to k BDA auction plots nearest to a point, sorted by distance. For 'BDA sites near X', use this with the geocoded X. For 'plots in Arkavathy', pass the layout_contains filter." +
+    "\n- nearest_schools(lat,lng,k?,max_km?,board?): up to k schools nearest to a point, sorted by distance. For 'schools near a BDA site' or 'schools near a project', pass that site's or project's lat/lng. For 'CBSE schools near X', set board='CBSE'." +
     "\n- web_search(query, objective): live web results for facts the catalog does not carry (slow, max 3 calls)" +
     "\n\nHANDLING ADDRESSES AND PLACE NAMES (important):" +
     "\n- The query may name a place that does NOT appear anywhere in the catalog — a junction ('Hoodi Circle'), a road ('Bagalur Main Road'), a block ('Jayanagar 5th Block'), a micro-landmark ('Kadugodi Tree Park'), or a full street address. This is normal and is NOT a reason to return an empty result." +
-    "\n- For any such place: call geocode(name) to get its lat/lng, then rank catalog projects by haversine_km from that point and return the nearest sensible ones. Default to a ~5 km radius when the user gives no distance, and widen to ~10 km rather than returning nothing." +
+    "\n- For any such place: call geocode(name) to get its lat/lng, then rank catalog projects by haversine_km from that point (or call nearest_bda_sites / nearest_schools for those kinds) and return the nearest sensible ones. Default to a ~5 km radius when the user gives no distance, and widen to ~10 km rather than returning nothing." +
     "\n- NEVER invent coordinates for a place, and never reject a query just because the place string does not literally match a locality field." +
     "\n- If geocode returns not_found, try one shorter or more canonical form (drop house/plot numbers, keep the road or locality — 'No 104, Srinivasa Nagar, Sathanur' becomes 'Sathanur'). If that still fails, try web_search to learn which locality the address sits in, then geocode that locality." +
     "\n\nWhen to use tools (BE FRUGAL — strict budget of 20 tool calls TOTAL across the whole conversation):" +
-    "\n- For text-only queries ('luxury whitefield', 'sobha plots', 'plots near metro station'), DO NOT call tools. Use the lat/lng + locality fields in the catalog to reason directly. The catalog already lists status, type, locality and coordinates." +
+    "\n- For text-only PROJECT queries ('luxury whitefield', 'sobha plots', 'ready-to-move near metro'), DO NOT call tools. Use the lat/lng + locality fields in the catalog to reason directly." +
     "\n- Only call route_minutes when the user explicitly asks 'X minutes drive/walk'. Even then: call haversine_km on no more than 15 candidates first to short-list to ~6, then route_minutes on those 6 only." +
     "\n- Use geocode at most once per distinct place mentioned (max 8 calls). It is cheap and cached — prefer it over guessing." +
     "\n- Use nearest_metro at most 6 times per query. For 'near metro station', you can usually short-list using haversine_km from a small set of major stations rather than nearest_metro on every project." +
+    "\n- Use nearest_bda_sites once per anchor point (default k=12, widen max_km to 10 km if the first call returns fewer than ~5). Return the site_no values for matches." +
+    "\n- Use nearest_schools once per anchor point (default k=6). Return the n (school name) values for matches." +
     "\n- Use web_search (max 3 calls) ONLY for facts absent from the catalog: possession/completion timelines, RERA status, recent price or launch news, builder reputation, or what an unfamiliar address is near. Do not use it for distances. If it errors, continue with the catalog and still return your best matches." +
     "\n\nSynonym hints (helpful when no tool needed): " +
     "'near airport' = Devanahalli/Yelahanka/Bagalur/Hennur/Jakkur/Shettigere; " +
@@ -628,9 +769,9 @@ function buildPrompt(projects, query) {
     "'affordable' = under ~1.2 Cr or 1/2 BHK; " +
     "'luxury' = 3+ Cr or premium/ultra-luxury wording; " +
     "'ready to move' / 'under construction' = match the status field. " +
-    "\n\nWhen done, respond with STRICT JSON ONLY (no prose, no code fences): " +
-    '{"matches":[<integer indexes>],"reason":"<one sentence on what you matched and why>"} ' +
-    "If nothing matches, return an empty matches array. Cap matches at 40.";
+    "\n\nWhen done, respond with STRICT JSON ONLY (no prose, no code fences):" +
+    "\n  {\"matches\":[<integer project indexes>],\"auctions\":[\"<site_no>\",...],\"schools\":[\"<school name>\",...],\"reason\":\"<one sentence on what you matched and why>\"}" +
+    "\nInclude only the arrays relevant to the query (empty arrays are fine for kinds the query did not ask about). Cap each array at 40.";
 
   const user = `Query: ${query}\n\nCatalog (${projects.length} rows):\n${lines}`;
 
@@ -837,8 +978,26 @@ function parseAgentContent(text, validCount) {
       if (cleaned.length >= MAX_MATCHES) break;
     }
   }
+  // String-valued arrays for the other kinds. Trim, dedupe, cap. The handler
+  // will cross-check them against the real catalogs before responding.
+  function cleanStrings(arr) {
+    if (!Array.isArray(arr)) return [];
+    const out = [];
+    const sseen = new Set();
+    for (const v of arr) {
+      const t = String(v == null ? "" : v).trim();
+      if (!t) continue;
+      if (sseen.has(t)) continue;
+      sseen.add(t);
+      out.push(t);
+      if (out.length >= MAX_MATCHES) break;
+    }
+    return out;
+  }
   return {
     matches: cleaned,
+    auctions: cleanStrings(parsed.auctions),
+    schools: cleanStrings(parsed.schools),
     reason: String(parsed.reason || "").slice(0, 200),
   };
 }
@@ -925,10 +1084,25 @@ export default async function handler(req, res) {
       sys, user, model, referer, title,
       onEvent: wantsStream ? send : undefined,
     });
-    const { matches, reason } = parseAgentContent(content, projects.length);
+    const parsed = parseAgentContent(content, projects.length);
+    const { matches, reason } = parsed;
 
     // Translate indexes -> names so the client doesn't depend on array order
     const names = matches.map((i) => projects[i]?.name).filter(Boolean);
+
+    // Validate auction site_nos + school names against the real catalogs.
+    // Use what we can resolve server-side; silently drop anything unknown.
+    const [auctionCat, schoolCat] = await Promise.all([loadAuctions(), loadSchools()]);
+    const auctionById = new Map(auctionCat.map((a) => [a.site_no, a]));
+    const schoolByName = new Map(schoolCat.map((x) => [x.n, x]));
+    const auctionIds = parsed.auctions
+      .map((s) => String(s).trim())
+      .filter((s) => auctionById.has(s))
+      .slice(0, MAX_MATCHES);
+    const schoolNames = parsed.schools
+      .map((s) => String(s).trim())
+      .filter((s) => schoolByName.has(s))
+      .slice(0, MAX_MATCHES);
 
     // One-line summary log for the dev terminal
     const toolSummary = trace
@@ -936,16 +1110,22 @@ export default async function handler(req, res) {
       .map((t) => `${t.tool}(${t.ms || 0}ms)`)
       .join(", ");
     console.log(
-      `[search] q=${JSON.stringify(query)} model=${model} matches=${names.length} tools=[${toolSummary}]`
+      `[search] q=${JSON.stringify(query)} model=${model} projects=${names.length} auctions=${auctionIds.length} schools=${schoolNames.length} tools=[${toolSummary}]`
     );
 
+    const payload = {
+      matches: names,
+      auctions: auctionIds,
+      schools: schoolNames,
+      reason,
+    };
     if (streaming) {
-      send({ t: "result", matches: names, reason });
+      send({ t: "result", ...payload });
       res.end();
       return;
     }
     res.setHeader("Cache-Control", "no-store");
-    res.status(200).json({ matches: names, reason });
+    res.status(200).json(payload);
   } catch (e) {
     const msg = (e && e.message) || "error";
     // Once bytes are on the wire we can't change the status code — report the
